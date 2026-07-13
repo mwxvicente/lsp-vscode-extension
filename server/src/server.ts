@@ -33,6 +33,7 @@ interface LspFunction {
   description: string | null;
   params: LspParam[];
   example: string | null;
+  notes: string | null;
   category: string;
   url: string;
 }
@@ -89,29 +90,52 @@ connection.onInitialized(() => {
 // ─── Helpers de documentação ───────────────────────────────────────
 function buildDoc(fn: LspFunction): string {
   const lines: string[] = [];
+
+  // Cabeçalho: nome da função
+  lines.push(`### ${fn.name}`);
+
+  // Assinatura
   if (fn.signature) {
     lines.push("```lsp\n" + fn.signature + "\n```");
   }
+
+  // Descrição
   if (fn.description) {
     lines.push(fn.description);
   }
+
+  // Parâmetros como tabela Markdown (renderiza bonito no hover do VS Code)
   if (fn.params.length > 0) {
-    lines.push("\n**Parâmetros:**");
+    lines.push("\n**Parâmetros**\n");
+    lines.push("| Nome | Tipo | Descrição |");
+    lines.push("| --- | --- | --- |");
     for (const p of fn.params) {
-      const t = p.type ? ` _(${p.type})_` : "";
-      lines.push(`- \`${p.name}\`${t}: ${p.desc}`);
+      const desc = (p.desc || "").replace(/\|/g, "\\|");
+      const type = (p.type || "").replace(/\|/g, "\\|");
+      lines.push(`| \`${p.name}\` | ${type} | ${desc} |`);
     }
   }
+
+  // Exemplo de código
   if (fn.example) {
-    lines.push("\n**Exemplo:**");
+    lines.push("\n**Exemplo**");
     lines.push("```lsp\n" + fn.example + "\n```");
   }
-  if (fn.category) {
-    lines.push(`\n_Categoria: ${fn.category}_`);
+
+  // Observações (texto que vinha junto do exemplo, ex.: notas, disponibilidade)
+  if (fn.notes) {
+    lines.push("\n> " + fn.notes.replace(/\n/g, "\n> "));
   }
-  if (fn.url) {
-    lines.push(`\n[📖 Documentação completa](${fn.url})`);
+
+  // Rodapé: categoria + link
+  const footer: string[] = [];
+  if (fn.category) footer.push(`_${fn.category}_`);
+  if (fn.url) footer.push(`[📖 Documentação oficial](${fn.url})`);
+  if (footer.length) {
+    lines.push("\n---");
+    lines.push(footer.join(" · "));
   }
+
   return lines.join("\n");
 }
 
