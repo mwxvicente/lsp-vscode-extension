@@ -1,66 +1,260 @@
 import {
   createConnection,
   TextDocuments,
+  ProposedFeatures,
+  InitializeParams,
+  TextDocumentSyncKind,
+  InitializeResult,
+  CompletionItem,
+  CompletionItemKind,
+  TextDocumentPositionParams,
+  Hover,
+  MarkupKind,
+  SignatureHelp,
+  SignatureInformation,
+  ParameterInformation,
   Diagnostic,
   DiagnosticSeverity,
-  ProposedFeatures,
 } from "vscode-languageserver/node";
 import { TextDocument } from "vscode-languageserver-textdocument";
+import * as fs from "fs";
+import * as path from "path";
 
+// ─── Carregar banco de funções da documentação Senior ──────────────
+interface LspParam {
+  name: string;
+  type: string;
+  desc: string;
+}
+interface LspFunction {
+  name: string;
+  signature: string | null;
+  sigParams: string[];
+  description: string | null;
+  params: LspParam[];
+  example: string | null;
+  category: string;
+  url: string;
+}
+
+let FUNCTIONS: LspFunction[] = [];
+try {
+  const dbPath = path.join(__dirname, "lsp-functions.json");
+  FUNCTIONS = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
+} catch (e) {
+  // fallback: procura no diretório pai
+  try {
+    const alt = path.join(__dirname, "..", "lsp-functions.json");
+    FUNCTIONS = JSON.parse(fs.readFileSync(alt, "utf-8"));
+  } catch {
+    FUNCTIONS = [];
+  }
+}
+
+const FUNCTION_MAP = new Map<string, LspFunction>();
+for (const fn of FUNCTIONS) {
+  FUNCTION_MAP.set(fn.name.toLowerCase(), fn);
+}
+
+// Palavras-chave e tipos da linguagem
+const KEYWORDS = [
+  "Se", "Senao", "Entao", "Inicio", "Fim", "Enquanto", "Para", "Faca",
+  "Retorna", "Retornar", "Definir", "Funcao", "Publico", "Privado",
+  "Tente", "Pegue", "Finalmente", "Lanca", "Excecao",
+  "Verdadeiro", "Falso", "Nulo", "E", "Ou", "Nao",
+];
+const TYPES = ["Alfa", "Numero", "Logico", "Data", "Objeto", "Tabela"];
+
+// ─── Setup da conexão ──────────────────────────────────────────────
 const connection = createConnection(ProposedFeatures.all);
 const documents = new TextDocuments(TextDocument);
 
-connection.onInitialize(() => ({
-  capabilities: {
-    textDocumentSync: 1,
-    completionProvider: { resolveProvider: true },
-    hoverProvider: true,
-    definitionProvider: true,
-  },
-}));
+connection.onInitialize((_params: InitializeParams): InitializeResult => {
+  return {
+    capabilities: {
+      textDocumentSync: TextDocumentSyncKind.Incremental,
+      completionProvider: { resolveProvider: true },
+      hoverProvider: true,
+      signatureHelpProvider: { triggerCharacters: ["(", ","] },
+    },
+  };
+});
 
-// Validação básica
+connection.onInitialized(() => {
+  connection.console.log(
+    `LSP Language Server iniciado com ${FUNCTIONS.length} funções carregadas.`
+  );
+});
+
+// ─── Helpers de documentação ───────────────────────────────────────
+function buildDoc(fn: LspFunction): string {
+  const lines: string[] = [];
+  if (fn.signature) {
+    lines.push("```lsp\n" + fn.signature + "\n```");
+  }
+  if (fn.description) {
+    lines.push(fn.description);
+  }
+  if (fn.params.length > 0) {
+    lines.push("\n**Parâmetros:**");
+    for (const p of fn.params) {
+      const t = p.type ? ` _(${p.type})_` : "";
+      lines.push(`- \`${p.name}\`${t}: ${p.desc}`);
+    }
+  }
+  if (fn.example) {
+    lines.push("\n**Exemplo:**");
+    lines.push("```lsp\n" + fn.example + "\n```");
+  }
+  if (fn.category) {
+    lines.push(`\n_Categoria: ${fn.category}_`);
+  }
+  if (fn.url) {
+    lines.push(`\n[📖 Documentação completa](${fn.url})`);
+  }
+  return lines.join("\n");
+}
+
+// ─── Autocomplete ──────────────────────────────────────────────────
+connection.onCompletion((): CompletionItem[] => {
+  const items: CompletionItem[] = [];
+
+  // Funções da documentação
+  for (const fn of FUNCTIONS) {
+    items.push({
+      label: fn.name,
+      kind: CompletionItemKind.Function,
+      detail: fn.signature || fn.name,
+      documentation: {
+        kind: MarkupKind.Markdown,
+        value: buildDoc(fn),
+      },
+      data: { type: "function", name: fn.name },
+    });
+  }
+
+  // Keywords
+  for (const kw of KEYWORDS) {
+    items.push({ label: kw, kind: CompletionItemKind.Keyword });
+  }
+  // Tipos
+  for (const t of TYPES) {
+    items.push({ label: t, kind: CompletionItemKind.TypeParameter });
+  }
+
+  return items;
+});
+
+connection.onCompletionResolve((item: CompletionItem): CompletionItem => {
+  return item;
+});
+
+// ─── Hover ─────────────────────────────────────────────────────────
+function getWordAt(doc: TextDocument, pos: { line: number; character: number }): string | null {
+  const text = doc.getText();
+  const offset = doc.offsetAt(pos);
+  const isWord = (c: string) => /[A-Za-z0-9_]/.test(c);
+  let start = offset;
+  let end = offset;
+  while (start > 0 && isWord(text[start - 1])) start--;
+  while (end < text.length && isWord(text[end])) end++;
+  if (start === end) return null;
+  return text.slice(start, end);
+}
+
+connection.onHover((params: TextDocumentPositionParams): Hover | null => {
+  const doc = documents.get(params.textDocument.uri);
+  if (!doc) return null;
+  const word = getWordAt(doc, params.position);
+  if (!word) return null;
+  const fn = FUNCTION_MAP.get(word.toLowerCase());
+  if (!fn) return null;
+  return {
+    contents: { kind: MarkupKind.Markdown, value: buildDoc(fn) },
+  };
+});
+
+// ─── Signature Help ────────────────────────────────────────────────
+connection.onSignatureHelp((params: TextDocumentPositionParams): SignatureHelp | null => {
+  const doc = documents.get(params.textDocument.uri);
+  if (!doc) return null;
+
+  const text = doc.getText();
+  const offset = doc.offsetAt(params.position);
+
+  // Anda para trás procurando o '(' que abre a chamada atual
+  let depth = 0;
+  let i = offset - 1;
+  let commaCount = 0;
+  while (i >= 0) {
+    const c = text[i];
+    if (c === ")") depth++;
+    else if (c === "(") {
+      if (depth === 0) break;
+      depth--;
+    } else if (c === "," && depth === 0) {
+      commaCount++;
+    }
+    i--;
+  }
+  if (i < 0) return null;
+
+  // Nome da função antes do '('
+  let end = i;
+  let start = end;
+  const isWord = (c: string) => /[A-Za-z0-9_]/.test(c);
+  while (start > 0 && isWord(text[start - 1])) start--;
+  const name = text.slice(start, end);
+  if (!name) return null;
+
+  const fn = FUNCTION_MAP.get(name.toLowerCase());
+  if (!fn || !fn.signature) return null;
+
+  const paramInfos: ParameterInformation[] = fn.sigParams.map((p, idx) => {
+    const docParam = fn.params[idx];
+    return ParameterInformation.create(
+      p,
+      docParam ? `${docParam.type ? docParam.type + " — " : ""}${docParam.desc}` : undefined
+    );
+  });
+
+  const sigInfo: SignatureInformation = {
+    label: fn.signature,
+    documentation: { kind: MarkupKind.Markdown, value: fn.description || "" },
+    parameters: paramInfos,
+  };
+
+  return {
+    signatures: [sigInfo],
+    activeSignature: 0,
+    activeParameter: Math.min(commaCount, Math.max(0, paramInfos.length - 1)),
+  };
+});
+
+// ─── Diagnostics básicos ───────────────────────────────────────────
 documents.onDidChangeContent((change) => {
   const text = change.document.getText();
   const diagnostics: Diagnostic[] = [];
   const lines = text.split("\n");
 
   lines.forEach((line, i) => {
-    const openParen = (line.match(/\(/g) || []).length;
-    const closeParen = (line.match(/\)/g) || []).length;
-    
-    if (openParen !== closeParen) {
+    const open = (line.match(/\(/g) || []).length;
+    const close = (line.match(/\)/g) || []).length;
+    if (open !== close) {
       diagnostics.push({
-        severity: DiagnosticSeverity.Error,
+        severity: DiagnosticSeverity.Warning,
         range: {
           start: { line: i, character: 0 },
           end: { line: i, character: line.length },
         },
-        message: "Parênteses desbalanceados",
+        message: "Parênteses possivelmente desbalanceados nesta linha.",
         source: "lsp",
       });
     }
   });
 
-  connection.sendDiagnostics({
-    uri: change.document.uri,
-    diagnostics,
-  });
+  connection.sendDiagnostics({ uri: change.document.uri, diagnostics });
 });
-
-// IntelliSense básico
-connection.onCompletion(() => [
-  { label: "Definir", kind: 1, detail: "Keyword" },
-  { label: "Se", kind: 1, detail: "Keyword" },
-  { label: "Enquanto", kind: 1, detail: "Keyword" },
-  { label: "Para", kind: 1, detail: "Keyword" },
-  { label: "Alfa", kind: 22, detail: "Type" },
-  { label: "Numero", kind: 22, detail: "Type" },
-  { label: "Logico", kind: 22, detail: "Type" },
-  { label: "ADBuscaEntidade", kind: 12, detail: "Function" },
-  { label: "ADAlteraEntidade", kind: 12, detail: "Function" },
-  { label: "ADCriaUsuario", kind: 12, detail: "Function" },
-]);
 
 documents.listen(connection);
 connection.listen();

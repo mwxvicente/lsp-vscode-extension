@@ -2,47 +2,108 @@
   "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
   "name": "LSP",
   "scopeName": "source.lsp",
-  "fileTypes": ["lsp", "senior"],
+  "fileTypes": [
+    "lsp",
+    "senior"
+  ],
   "patterns": [
-    {"include": "#comments"},
-    {"include": "#strings"},
-    {"include": "#numbers"},
-    {"include": "#keywords"},
-    {"include": "#types"},
-    {"include": "#functions"}
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#builtin-functions"
+    },
+    {
+      "include": "#functions"
+    }
   ],
   "repository": {
     "comments": {
       "patterns": [
-        {"name": "comment.block.lsp", "begin": "/\\*", "end": "\\*/"},
-        {"name": "comment.line.lsp", "match": "//.*$"}
+        {
+          "name": "comment.block.lsp",
+          "begin": "/\\*",
+          "end": "\\*/"
+        },
+        {
+          "name": "comment.line.double-slash.lsp",
+          "match": "//.*$"
+        }
       ]
     },
     "strings": {
       "patterns": [
-        {"name": "string.quoted.double.lsp", "begin": "\"", "end": "\""}
+        {
+          "name": "string.quoted.double.lsp",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.lsp",
+              "match": "\\\\."
+            }
+          ]
+        }
       ]
     },
     "numbers": {
       "patterns": [
-        {"name": "constant.numeric.lsp", "match": "\\b\\d+\\.?\\d*\\b"}
+        {
+          "name": "constant.numeric.lsp",
+          "match": "\\b\\d+\\.?\\d*\\b"
+        }
       ]
     },
     "keywords": {
       "patterns": [
-        {"name": "keyword.control.lsp", "match": "\\b(Se|Senao|Enquanto|Para|Inicio|Fim|Retorna|Verdadeiro|Falso)\\b"},
-        {"name": "keyword.declaration.lsp", "match": "\\b(Definir|Funcao|Publico|Privado)\\b"}
+        {
+          "name": "keyword.control.lsp",
+          "match": "\\b(Se|Senao|Entao|Enquanto|Para|Faca|Inicio|Fim|Retorna|Retornar|Tente|Pegue|Finalmente|Lanca|Excecao)\\b"
+        },
+        {
+          "name": "keyword.declaration.lsp",
+          "match": "\\b(Definir|Funcao|Publico|Privado)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.lsp",
+          "match": "\\b(E|Ou|Nao|Verdadeiro|Falso|Nulo)\\b"
+        }
       ]
     },
     "types": {
       "patterns": [
-        {"name": "storage.type.lsp", "match": "\\b(Alfa|Numero|Logico|Data|Objeto)\\b"}
+        {
+          "name": "storage.type.lsp",
+          "match": "\\b(Alfa|Numero|Logico|Data|Objeto|Tabela)\\b"
+        }
+      ]
+    },
+    "builtin-functions": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.lsp",
+          "match": "\\b(ADAdicionaAtributoEntidade|ADAlteraEntidade|ADAlteraEntidadeDN|ADAlteraEntidadePorAtributos|ADAtribuiSenha|ADBuscaEntidade|ADBuscaEntidadeEx|ADCriaUsuario|ADDeletaEntidade|ADDeletaValorAtributo|ADFinalizaAlteracao|ADIniciaAlteracao|ADPegaValorAtributoEntidade|Abrir|AbrirTelaSGI|AbrirTelaSGICarregandoChave|AdicionaDadosGrade|AlfaParaInt|AlteraControle|AlteraValorFormula|ArqExiste|AtribuirFocoComponenteSGI|AtribuirValorEditBox|AtualizaBarraProgresso|AtualizarTabela|Base64Decode|Base64Encode|CancelarRelatorio|CaracterParaAlfa|CarregaImagemControle|CarregaImgControle|CarregaImgVetorialControle|Chamar um web service via Regra|CodData|CodigoEspNivel|CompilaFormulario|ConfiguraPontoGrafico|ConverteCodificacaoString|ConverteMascara|ConverteParaMaiusculo|ConverteParaMaiusculo2|ConverteParaMinusculo|ConverteParaMinusculo2|ConverteTexto|CopiarAlfa|CriaView|CriarArquivoTemporario|DataHoje|DataHora|DataHoraUTC|DataInicialFinal|DateToDB|Declaração de variáveis|DecodData|DeletarAlfa|DeleteFieldSQL|DesCamLista|Desencriptar|DetPrimConector|Dividir|Encriptar|ExcluirArquivoTemporario|ExecProg|ExecSP|Fechar|FecharFormularioSGI|FinalizaBarraProgresso|FormatarData|FtpApagarArquivo|FtpApagarDiretorio|FtpConexao|FtpCriarDiretorio|FtpDownload|FtpListaItem|FtpListaItemDetalhes|FtpListaItemPermissoes|FtpListaQuantidade|FtpListar|FtpModoConexao|FtpModoErro|FtpModoTransferencia|FtpProxy|FtpRenomear|FtpSSH(Alfa FTP, Alfa DiretorioSSH, Alfa SenhaSSH)|FtpSetaSFTP(Alfa Ftp, Numero Valor)|FtpUltimoErro|FtpUpload|Funções Específicas Gerador de Relatórios|Funções Gerais|Funções SGI|Funções SQL em Regra|Funções de Manipulação da Proprietária|Funções de Manipulação de Arquivos Texto|Funções de Manipulação de Usuários e Grupos|Funções de Regra para Web Services|Funções de criação de JSON Token Web|Funções para Agendamento de Compromissos|Funções para Execução deStored Procedures nas Regras|Funções para FTP|Funções para Requisições HTTP|Funções para Servidor AD (integração)|Funções para WEB 5.0|Funções paraWorkflow|GeraHash|GeraSenha|GeraToken|GerarNonce|GerarPwdDigest|Gravar|GravarNL|GravarNLEOL|HoraParaMinuto|HttpAdicionaExcecaoProxy|HttpAlteraAutenticacaoProxy|HttpAlteraCabecalhoRequisicao|HttpAlteraCodifCaracPadrao|HttpAlteraConfiguracaoProxy|HttpAlteraConfiguracaoSSL|HttpAlteraMostrarProgresso|HttpAlteraRedirecionamento|HttpConfigurarCertificado|HttpDelete|HttpDeleteBody|HttpDesabilitaErroResposta|HttpDesabilitaSNI|HttpDesabilitarCookies|HttpDownload|HttpExcluiExcecaoProxy|HttpGet|HttpHabilitaErroResposta|HttpHabilitaSNI|HttpHabilitarCookies|HttpLeAutenticacaoProxy|HttpLeCabecalhoResposta|HttpLeCodigoResposta|HttpLeConfiguracaoProxy|HttpLeConfiguracaoSSL|HttpLeContadorExcecoesProxy|HttpLeExcecaoProxy|HttpLeMostrarProgresso|HttpLimpaExcecoesProxy|HttpNormalizaRetorno|HttpObjeto|HttpPatch|HttpPost|HttpPut|HttpSetAttachment|HttpSetaTimeout|ICalAdicParticipante|ICalAgendar|ICalCancelar|ICalDefConteudo|ICalDefID|ICalDefLembrete|ICalDefLocalizacao|ICalDefOrganizador|ICalDefPeriodo|ICalLimparParticipantes|ICalNovo|ICalObtID|ImportaWebServiceSSF|IniciaBarraProgresso|InsClauSQLCampoDireto|InsClauSQLField|InsClauSQLFrom|InsClauSQLGroupBy|InsClauSQLOrderBy|InsClauSQLWhere|InsEspAlinhDireita|InsSQLWhereSimples|InserirValoresSGI|IntParaAlfa|JWTConfigurar|JWTCriar|JWTGerar|Ler|LerNL|LerPosicaoAlfa|Limites das Regras|LimpHhaDadosGrade|LimpaDadosGrafico|LimparValorCampoSGI|LinhasArquivo|Lista Dinâmica nas Regras|ListaItem|ListaQuantidade|ListaSecao|Mensagem|MontarSQLHisCampo|MontarSQLHisCampoSeq|MontarSQLHistorico|MontarSQLHistoricoSeq|ObtemIdiomaAtivo|ObtemValorParam|ObterVersaoSistema|OcultarBarraProgressoRelatorio|OrdenacaoSelecionada|PegaCodigoPolitica|Permissão de diretórios para Geradores e LSP|PosicaoAlfa|PreenchePagina|Prop_ContemModulo|Prop_ContemSistema|Prop_ModuloAtivo|Prop_ModuloWeb|Prop_ObterCodigoCliente|Prop_ObterDataValidade|Prop_ObterDataValidadeModulo|Prop_ObterNomeCliente|Prop_ObterNomeModulo|Prop_ObterQtdInstanciasModWeb|Prop_ObterQtdLicencasModulo|Prop_ObterQtdModulos|Prop_ObterQtdUsuariosSistema|ProximaPagina|RemoveExpressoesProibidas|RestoDivisao|RetornaCampoAlfaTabela|RetornaCampoNumeroTabela|RetornaValorCFG|SQL_AbrirCursor|SQL_BOF|SQL_Criar|SQL_DefinirAlfa|SQL_DefinirBlob|SQL_DefinirBoleano|SQL_DefinirComando|SQL_DefinirData|SQL_DefinirFlutuante|SQL_DefinirInteiro|SQL_Destruir|SQL_EOF|SQL_FecharCursor|SQL_Proximo|SQL_RetornarAlfa|SQL_RetornarBlob|SQL_RetornarBoleano|SQL_RetornarData|SQL_RetornarFlutuante|SQL_RetornarInteiro|SQL_RetornarSeNulo|SQL_UsarAbrangencia|SQL_UsarSQLSenior2|SaltarPagina|SegEntAdicGrp|SegEntAdministrador|SegEntCodigo|SegEntDatCri|SegEntDesc|SegEntEhGrupo|SegEntEhMembro|SegEntEhUsuario|SegEntExistePorCodigo|SegEntExistePorNome|SegEntGrava|SegEntGrp|SegEntLe|SegEntLeCodigo|SegEntLePorNome|SegEntNome|SegEntPermAdmModulos|SegEntPermAdmRotinas|SegEntPermField|SegEntPermGeradores|SegEntPermModulo|SegEntPermRotina|SegEntPermTable|SegEntPermTela|SegEntQtdGrp|SegEntRemovePermTela|SegEntRemvGrp|SegEntSetaDesc|SegEntSetaNome|SegEntSetaPermAdmModulos|SegEntSetaPermField|SegEntSetaPermGeradores|SegEntSetaPermModulo|SegEntSetaPermRotina|SegEntSetaPermTable|SegEntSetaPermTela|SegGrpAdicMem|SegGrpCria|SegGrpEhMembro|SegGrpMem|SegGrpQtdMem|SegGrpRemvMem|SegQtdUsuGrpAcs|SegUsuAtivado|SegUsuCorrenteTemAcesso|SegUsuCria|SegUsuDatBlo|SegUsuDatExp|SegUsuDesbloqueia|SegUsuEmail|SegUsuExigeAltSenha|SegUsuGrpAcs|SegUsuGrpAcsÍndice|SegUsuNomeComp|SegUsuPolBloqueio|SegUsuPolDurSenha|SegUsuPolEsqSenha|SegUsuPolFrmSenha|SegUsuPolHisSenha|SegUsuSetaAtivado|SegUsuSetaDatExp|SegUsuSetaEmail|SegUsuSetaExigeAltSenha|SegUsuSetaGrpAcs|SegUsuSetaNaoExp|SegUsuSetaNomeComp|SegUsuSetaPolBloqueio|SegUsuSetaPolDurSenha|SegUsuSetaPolEsqSenha|SegUsuSetaPolFrmSenha|SegUsuSetaPolHisSenha|SegUsuSetaSenha|SegUsuUltLogon|SelecionaImpressora|Sintaxe de comandos e operadores|SubstituiFrom|TamanhoAlfa|TrocaString|TruncaDadosGrade|Truncar|UltimoRegistro|VerificaAbaAtiva|VrfAbrA|VrfAbrN|WAdicionaListaErros|WAdicionanoHTML|WAlteraValorCampo|WCheckValCheckBox|WCheckValData|WCheckValDouble|WCheckValHora|WCheckValInteger|WCheckValString|WConsistePISCPF|WCountFields|WErrodaListaErros|WFEnviaResposta|WFInstanciaWorkflow|WFRetornaIdFluxo|WFRetornaNomeFluxo|WFRetornaNomeUsuario|WInsSelecaodaLista|WInsSelecaodoBanco|WLerHTML|WLimpaListaErros|WQtdnaListaErros|WRemoteAddr|WReturnFieldsName|WSInstanciaServico|WSQLSenior2paraSQLNativo|WSQLSeniorparaSQLNativo|WStrtoJavaScript|WTextoParaFormatoHTML|WUltimoErrodaLista|WWriteCookie|WebCodificaHtml|WebCodificaJavaScript|WebCodificaUrl|WebValidaArquivo|WebValidaTodosArquivos|WebValorContexto)\\b"
+        }
       ]
     },
     "functions": {
       "patterns": [
-        {"name": "entity.name.function.lsp", "match": "\\b[A-Z][a-zA-Z0-9]*(?=\\()"},
-        {"name": "support.function.ad.lsp", "match": "\\b(AD[A-Z][a-zA-Z0-9]*)\\b"}
+        {
+          "name": "entity.name.function.lsp",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()"
+        }
       ]
     }
   }

@@ -1,0 +1,11 @@
+.vscode/**
+**/*.ts
+**/tsconfig.json
+**/*.map
+node_modules/**
+client/node_modules/**
+server/node_modules/**
+.gitignore
+.github/**
+*.md
+!README.md

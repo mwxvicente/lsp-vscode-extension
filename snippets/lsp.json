@@ -1,10 +1,1262 @@
 {
-  "Alfa": {"prefix": "def-alfa", "body": "Definir Alfa ${1:variavel};", "description": "Declare uma variável Alfa"},
-  "Numero": {"prefix": "def-num", "body": "Definir Numero ${1:variavel};", "description": "Declare uma variável Numero"},
-  "If-Else": {"prefix": "if-else", "body": "Se (${1:condicao})\\nInicio\\n\\t${2:codigo}\\nFim;\\nSenao\\nInicio\\n\\t${3:outro}\\nFim;", "description": "Estrutura Se/Senao"},
-  "If": {"prefix": "if", "body": "Se (${1:condicao})\\nInicio\\n\\t${2:codigo}\\nFim;", "description": "Estrutura Se"},
-  "While": {"prefix": "while", "body": "Enquanto (${1:condicao})\\nInicio\\n\\t${2:codigo}\\nFim;", "description": "Loop Enquanto"},
-  "For": {"prefix": "for", "body": "Para (${1:i = 0}; ${2:i < n}; ${3:i++})\\nInicio\\n\\t${4:codigo}\\nFim;", "description": "Loop Para"},
-  "Function": {"prefix": "funcao", "body": "Publico Funcao ${1:Nome}(${2:parametros})\\nInicio\\n\\t${3:codigo}\\nFim;", "description": "Defina uma função"},
-  "AD-Busca": {"prefix": "ad-busca", "body": "Definir Alfa ${1:xEnt};\\nADBuscaEntidade(\\\"${2:filtro}\\\", $1);", "description": "Buscar entidade AD"}
+  "Definir Alfa": {
+    "prefix": "def-alfa",
+    "body": "Definir Alfa ${1:variavel};",
+    "description": "Declarar variável Alfa"
+  },
+  "Definir Numero": {
+    "prefix": "def-numero",
+    "body": "Definir Numero ${1:variavel};",
+    "description": "Declarar variável Numero"
+  },
+  "Definir Logico": {
+    "prefix": "def-logico",
+    "body": "Definir Logico ${1:variavel};",
+    "description": "Declarar variável Logico"
+  },
+  "Definir Data": {
+    "prefix": "def-data",
+    "body": "Definir Data ${1:variavel};",
+    "description": "Declarar variável Data"
+  },
+  "Se": {
+    "prefix": "se",
+    "body": "Se (${1:condicao})\nInicio\n\t$0\nFim;",
+    "description": "Bloco Se"
+  },
+  "Se Senao": {
+    "prefix": "se-senao",
+    "body": "Se (${1:condicao})\nInicio\n\t${2}\nFim;\nSenao\nInicio\n\t${3}\nFim;",
+    "description": "Bloco Se/Senao"
+  },
+  "Enquanto": {
+    "prefix": "enquanto",
+    "body": "Enquanto (${1:condicao})\nInicio\n\t$0\nFim;",
+    "description": "Loop Enquanto"
+  },
+  "Para": {
+    "prefix": "para",
+    "body": "Para ${1:i} de ${2:1} ate ${3:10} Faca\nInicio\n\t$0\nFim;",
+    "description": "Loop Para"
+  },
+  "Tente Pegue": {
+    "prefix": "tente",
+    "body": "Tente\nInicio\n\t${1}\nFim;\nPegue\nInicio\n\t${2}\nFim;",
+    "description": "Tratamento de exceção"
+  },
+  "Funcao": {
+    "prefix": "funcao",
+    "body": "Publico Funcao ${1:Nome}(${2:params})\nInicio\n\t$0\nFim;",
+    "description": "Definir função"
+  },
+  "Abrir": {
+    "prefix": "Abrir",
+    "body": "Abrir(${1:Alfa vArquivo}, ${2:ModoAbertura vModoAbertura});",
+    "description": "Abre arquivos no disco local ou na rede. Se a função for bem sucedida, o valor d"
+  },
+  "AbrirTelaSGI": {
+    "prefix": "AbrirTelaSGI",
+    "body": "AbrirTelaSGI(${1:Alfa TelaNome});",
+    "description": "Ao executar essa função é feita a chamada de uma tela SGI que já esteja compilad"
+  },
+  "AbrirTelaSGICarregandoChave": {
+    "prefix": "AbrirTelaSGICarregandoChave",
+    "body": "AbrirTelaSGICarregandoChave(${1:Alfa TelaNome}, ${2:Alfa ParametrosChave}, ${3:Alfa NomeComponente});",
+    "description": "Ao executar essa função é feita a chamada de uma tela SGI que já esteja compilad"
+  },
+  "ADAdicionaAtributoEntidade": {
+    "prefix": "ADAdicionaAtributoEntidade",
+    "body": "ADAdicionaAtributoEntidade(${1:EntObj}, ${2:Attr}, ${3:NewValue}, ${4:Motive});",
+    "description": "Adiciona atributo em uma entidade no servidor LDAP . Existem atributos com vário"
+  },
+  "ADAlteraEntidade": {
+    "prefix": "ADAlteraEntidade",
+    "body": "ADAlteraEntidade(${1:EntObj}, ${2:Attr}, ${3:NewValue}, ${4:Motive});",
+    "description": "Altera entidade no servidor LDAP ."
+  },
+  "ADAlteraEntidadeDN": {
+    "prefix": "ADAlteraEntidadeDN",
+    "body": "ADAlteraEntidadeDN(${1:BaseDN}, ${2:NewBaseDN}, ${3:Motive});",
+    "description": "Alterar o BaseDN da entidade."
+  },
+  "ADAlteraEntidadePorAtributos": {
+    "prefix": "ADAlteraEntidadePorAtributos",
+    "body": "ADAlteraEntidadePorAtributos(${1:Filter}, ${2:Attr}, ${3:NewValue}, ${4:Motive}, ${5:EntObjReturn});",
+    "description": "Altera o atributo (do tipo texto) da entidade no servidor LDAP . Observação Aces"
+  },
+  "ADAtribuiSenha": {
+    "prefix": "ADAtribuiSenha",
+    "body": "ADAtribuiSenha(${1:UserObj}, ${2:Pwd}, ${3:Motive});",
+    "description": "Muda a senha de usuário. Para executar esta função é necessário uma conexão segu"
+  },
+  "ADBuscaEntidade": {
+    "prefix": "ADBuscaEntidade",
+    "body": "ADBuscaEntidade(${1:Filter}, ${2:EntObjReturn});",
+    "description": "Busca uma entidade no servidor LDAP . Se nenhuma entidade for encontrada, a funç"
+  },
+  "ADBuscaEntidadeEx": {
+    "prefix": "ADBuscaEntidadeEx",
+    "body": "ADBuscaEntidadeEx(${1:Filter}, ${2:EntObjReturn}, ${3:EndMsgErro});",
+    "description": "Busca uma entidade no servidor LDAP, retornando a quantidade de entidades encont"
+  },
+  "ADCriaUsuario": {
+    "prefix": "ADCriaUsuario",
+    "body": "ADCriaUsuario(${1:UserName}, ${2:OU}, ${3:Motive}, ${4:UserObjReturn});",
+    "description": "Cria usuário no servidor LDAP . Alguns atributos são pré-definidos na Central de"
+  },
+  "ADDeletaEntidade": {
+    "prefix": "ADDeletaEntidade",
+    "body": "ADDeletaEntidade(${1:Filter}, ${2:Motive});",
+    "description": "Exclui uma entidade do servidor LDAP ."
+  },
+  "ADDeletaValorAtributo": {
+    "prefix": "ADDeletaValorAtributo",
+    "body": "ADDeletaValorAtributo(${1:EntObj}, ${2:Attr}, ${3:Value}, ${4:Motive});",
+    "description": "Exclui o valor de um atributo de uma entidade, removendo também o atributo corre"
+  },
+  "ADPegaValorAtributoEntidade": {
+    "prefix": "ADPegaValorAtributoEntidade",
+    "body": "ADPegaValorAtributoEntidade(${1:EntObj}, ${2:Attr}, ${3:Index}, ${4:ValueReturn});",
+    "description": "Busca o valor de um atributo de entidade no servidor LDAP . Se o atributo não fo"
+  },
+  "AlfaParaInt": {
+    "prefix": "AlfaParaInt",
+    "body": "AlfaParaInt(${1:Alfa_Origem}, ${2:Num_Destino});",
+    "description": "Converte um número armazenado como Alfa e o retorna como um tipo Numero . No cas"
+  },
+  "AlteraControle": {
+    "prefix": "AlteraControle",
+    "body": "AlteraControle(${1:\"Nome do Controle\"}, ${2:\"Propriedade\"}, ${3:\"Parametro\"});",
+    "description": "Permite alterar o conteúdo de algumas propriedades dos controles : Propriedade |"
+  },
+  "AlteraValorFormula": {
+    "prefix": "AlteraValorFormula",
+    "body": "AlteraValorFormula(${1:Alfa NomeFormula}, ${2:Numero Valor});",
+    "description": "Esta função altera o valor de um controle fórmula pelo seu nome. Embora seja pos"
+  },
+  "ArqExiste": {
+    "prefix": "ArqExiste",
+    "body": "ArqExiste(${1:caminhoArquivo});",
+    "description": "Verifica se um arquivo físico existe no local especificado."
+  },
+  "AtribuirFocoComponenteSGI": {
+    "prefix": "AtribuirFocoComponenteSGI",
+    "body": "AtribuirFocoComponenteSGI(${1:Alfa NomeComponente});",
+    "description": "Atribui o foco para o componente do formulário SGI X-Window ativo, o componente "
+  },
+  "AtribuirValorEditBox": {
+    "prefix": "AtribuirValorEditBox",
+    "body": "AtribuirValorEditBox(${1:Alfa NomeComponente}, ${2:Alfa Valor});",
+    "description": "A função tem como objetivo preencher um valor em uma caixa de edição de texto (E"
+  },
+  "AtualizaBarraProgresso": {
+    "prefix": "AtualizaBarraProgresso",
+    "body": "AtualizaBarraProgresso(${1:Alfa Texto1}, ${2:Alfa Texto2}, ${3:Alfa Incrementa}, ${4:Numero Tipo});",
+    "description": "Atualiza as mensagens apresentadas na tela da barra de progresso."
+  },
+  "AtualizarTabela": {
+    "prefix": "AtualizarTabela",
+    "body": "AtualizarTabela(${1:Alfa NomeTabela});",
+    "description": "Atualiza na tela os dados de uma determinada tabela. Esta função poderá ser util"
+  },
+  "Base64Decode": {
+    "prefix": "Base64Decode",
+    "body": "Base64Decode(${1:Alfa valor}, ${2:Alfa end Base64Decode});",
+    "description": "Decodifica um valor base64 passado."
+  },
+  "Base64Encode": {
+    "prefix": "Base64Encode",
+    "body": "Base64Encode(${1:Alfa valor}, ${2:Alfa end Base64Encode});",
+    "description": "Codifica para base64 o conteúdo passado."
+  },
+  "CaracterParaAlfa": {
+    "prefix": "CaracterParaAlfa",
+    "body": "CaracterParaAlfa(${1:Caractere}, ${2:Destino});",
+    "description": "Converte um caracter (que fica armazenado pelo código ASCII) para o valor Alfanu"
+  },
+  "CarregaImgVetorialControle": {
+    "prefix": "CarregaImgVetorialControle",
+    "body": "CarregaImgVetorialControle(${1:Alfa NomeDoControleImagem}, ${2:Alfa Caminho}, ${3:Numero Xms}, ${4:Numero Xmx});",
+    "description": "Esta função carrega uma imagem DXF a partir de um arquivo para o controle Imagem"
+  },
+  "CodData": {
+    "prefix": "CodData",
+    "body": "CodData(${1:dia}, ${2:mes}, ${3:ano});",
+    "description": "Possibilita a composição de uma data, montando-a através de dia, mês e ano."
+  },
+  "ConverteCodificacaoString": {
+    "prefix": "ConverteCodificacaoString",
+    "body": "ConverteCodificacaoString(${1:Alfa aString}, ${2:Alfa aCodificacao}, ${3:Alfa End aResultado});",
+    "description": "Nota Função disponível para os sistemas Gestão Empresarial PME | GO UP , Gestão "
+  },
+  "ConverteMascara": {
+    "prefix": "ConverteMascara",
+    "body": "ConverteMascara(${1:Tipo_dado}, ${2:Valor_Origem}, ${3:Alfa_Origem/Destino}, ${4:Mascara});",
+    "description": "Esta função converte um valor de entrada ( numérico , data , hora ou cadeia de c"
+  },
+  "ConverteParaMaiusculo": {
+    "prefix": "ConverteParaMaiusculo",
+    "body": "ConverteParaMaiusculo(${1:pOrigem}, ${2:pDestino});",
+    "description": "Converte o conteúdo de uma variável do tipo Alfa para maiúsculo."
+  },
+  "ConverteParaMaiusculo2": {
+    "prefix": "ConverteParaMaiusculo2",
+    "body": "ConverteParaMaiusculo2(${1:Alfa End pOrigem});",
+    "description": "Converte o conteúdo de uma variável do tipo Alfa para maiúsculo."
+  },
+  "ConverteParaMinusculo": {
+    "prefix": "ConverteParaMinusculo",
+    "body": "ConverteParaMinusculo(${1:pOrigem}, ${2:pDestino});",
+    "description": "Converte o conteúdo de uma variável do tipo Alfa para minúsculo."
+  },
+  "ConverteParaMinusculo2": {
+    "prefix": "ConverteParaMinusculo2",
+    "body": "ConverteParaMinusculo2(${1:Alfa End aCadCar});",
+    "description": "Converte o conteúdo de uma variável do tipo Alfa para minúsculo."
+  },
+  "ConverteTexto": {
+    "prefix": "ConverteTexto",
+    "body": "ConverteTexto(${1:Alfa aCodif}, ${2:Alfa aStrOri}, ${3:Alfa End aStrFim});",
+    "description": "Realiza a substituição de caracteres especiais de acordo com o padrão de codific"
+  },
+  "CopiarAlfa": {
+    "prefix": "CopiarAlfa",
+    "body": "CopiarAlfa(${1:VarAlfa}, ${2:Posicao_Inicial}, ${3:Quantidade_Caracteres});",
+    "description": "Esta função copia parte do conteúdo de uma variável/campo alfanumérico para a va"
+  },
+  "CriarArquivoTemporario": {
+    "prefix": "CriarArquivoTemporario",
+    "body": "CriarArquivoTemporario(${1:xPrefixo}, ${2:xArquivoTemporario});",
+    "description": "Cria um arquivo temporário de nome aleatório e único prefixado com o valor do pa"
+  },
+  "CriaView": {
+    "prefix": "CriaView",
+    "body": "CriaView(${1:Alfa SQL}, ${2:Alfa End NomeView});",
+    "description": "Esta função cria uma View temporária no banco para otimizar a execução do relató"
+  },
+  "DataHoje": {
+    "prefix": "DataHoje",
+    "body": "DataHoje(${1:Retorno});",
+    "description": "Retorna a data atual do sistema operacional."
+  },
+  "DataHora": {
+    "prefix": "DataHora",
+    "body": "DataHora(${1:Numero end DataHora});",
+    "description": "Retorna um número fracionário (onde a parte inteira é a data e a fração são as h"
+  },
+  "DataHoraUTC": {
+    "prefix": "DataHoraUTC",
+    "body": "DataHoraUTC(${1:Numero end DataHoraUTC});",
+    "description": "Retorna a data em um número fracionário (onde a parte inteira é a data e a fraçã"
+  },
+  "DateToDB": {
+    "prefix": "DateToDB",
+    "body": "DateToDB(${1:Numero Date}, ${2:Numero Native}, ${3:Alfa End DateAlfa});",
+    "description": "Converte um valor do tipo data para uma variável alfa com uma data compatível co"
+  },
+  "DecodData": {
+    "prefix": "DecodData",
+    "body": "DecodData(${1:data}, ${2:dia}, ${3:mes}, ${4:ano});",
+    "description": "Permite a separação de uma data em dia, mês e ano para que os dados possam ser u"
+  },
+  "DeletarAlfa": {
+    "prefix": "DeletarAlfa",
+    "body": "DeletarAlfa(${1:Variavel/Campo}, ${2:Posicao}, ${3:Quantidade});",
+    "description": "Esta função apaga uma determinada quantidade de caracteres de uma variável/campo"
+  },
+  "DeleteFieldSQL": {
+    "prefix": "DeleteFieldSQL",
+    "body": "DeleteFieldSQL(${1:Alfa SectionName}, ${2:Alfa TableFieldName});",
+    "description": "Esta função retira um campo do SELECT da seção passada como parâmetro. No gerado"
+  },
+  "DesCamLista": {
+    "prefix": "DesCamLista",
+    "body": "DesCamLista(${1:Alfa TabelaCampo}, ${2:Alfa Item}, ${3:Alfa End Descricao});",
+    "description": "Permite pegar a descrição de um campo lista."
+  },
+  "Desencriptar": {
+    "prefix": "Desencriptar",
+    "body": "Desencriptar(${1:valor}, ${2:chave}, ${3:resultado});",
+    "description": "Função para descriptografar uma cadeia de caracteres."
+  },
+  "DetPrimConector": {
+    "prefix": "DetPrimConector",
+    "body": "DetPrimConector(${1:Seção}, ${2:Operador});",
+    "description": "Permite determinar qual será o primeiro conector a ser inserido para concatenar "
+  },
+  "Dividir": {
+    "prefix": "Dividir",
+    "body": "Dividir(${1:dividendo}, ${2:divisor});",
+    "description": "Função disponível para dividir um valor por outro."
+  },
+  "Encriptar": {
+    "prefix": "Encriptar",
+    "body": "Encriptar(${1:valor}, ${2:chave}, ${3:resultado});",
+    "description": "Criptografa a cadeia de caracteres. O uso é destinado apenas para o uso entre ap"
+  },
+  "ExcluirArquivoTemporario": {
+    "prefix": "ExcluirArquivoTemporario",
+    "body": "ExcluirArquivoTemporario(${1:xArquivoTemporario});",
+    "description": "Exclui um arquivo criado pela função CriarArquivoTemporario . Deve ser passado o"
+  },
+  "ExecProg": {
+    "prefix": "ExecProg",
+    "body": "ExecProg(${1:nomePrograma}, ${2:parametroComando}, ${3:esperar});",
+    "description": "Permite a execução de aplicativos durante a execução de regras."
+  },
+  "ExecSP": {
+    "prefix": "ExecSP",
+    "body": "ExecSP(${1:alfa pNome}, ${2:alfa pParamEntrada}, ${3:alfa end pParamSaida});",
+    "description": "A função ExecSP é utilizada para executar uma Stored Procedure contida no banco "
+  },
+  "Fechar": {
+    "prefix": "Fechar",
+    "body": "Fechar(${1:Numero vObjArquivo});",
+    "description": "Fecha um arquivo previamente aberto."
+  },
+  "FormatarData": {
+    "prefix": "FormatarData",
+    "body": "FormatarData(${1:Numero Data}, ${2:Alfa Formato}, ${3:Alfa end DataFormatada});",
+    "description": "Formata a data em milissegundos gerada pela função DataHora ."
+  },
+  "FtpApagarArquivo": {
+    "prefix": "FtpApagarArquivo",
+    "body": "FtpApagarArquivo(${1:Alfa Ftp}, ${2:Alfa DiretorioFtp}, ${3:Alfa Nome});",
+    "description": "Permite apagar um arquivo do servidor FTP."
+  },
+  "FtpApagarDiretorio": {
+    "prefix": "FtpApagarDiretorio",
+    "body": "FtpApagarDiretorio(${1:Alfa Ftp}, ${2:Alfa DiretorioFtp}, ${3:Alfa Nome});",
+    "description": "Permite apagar um diretório do servidor FTP. Caso tenha arquivos ou outros diret"
+  },
+  "FtpConexao": {
+    "prefix": "FtpConexao",
+    "body": "FtpConexao(${1:Alfa end Ftp}, ${2:Alfa Host}, ${3:Numero Porta}, ${4:Alfa Usuario}, ${5:Alfa Senha});",
+    "description": "Configura a conexão com o servidor FTP para ser utilizada nas demais funções."
+  },
+  "FtpCriarDiretorio": {
+    "prefix": "FtpCriarDiretorio",
+    "body": "FtpCriarDiretorio(${1:Alfa Ftp}, ${2:Alfa DiretorioFtp}, ${3:Alfa Nome});",
+    "description": "Permite criar um novo diretório no servidor FTP."
+  },
+  "FtpDownload": {
+    "prefix": "FtpDownload",
+    "body": "FtpDownload(${1:Alfa Ftp}, ${2:Alfa DiretorioFtp}, ${3:Alfa ArquivoFtp}, ${4:Alfa ArquivoLocal});",
+    "description": "Copia um arquivo do servidor FTP para um diretório local."
+  },
+  "FtpListaItem": {
+    "prefix": "FtpListaItem",
+    "body": "FtpListaItem(${1:Alfa Ftp}, ${2:Alfa Lista}, ${3:Numero Indice}, ${4:Alfa end Nome}, ${5:Alfa end Tipo});",
+    "description": "Obtém o nome e o tipo de um item da lista."
+  },
+  "FtpListaItemDetalhes": {
+    "prefix": "FtpListaItemDetalhes",
+    "body": "FtpListaItemDetalhes(${1:Alfa Ftp}, ${2:Alfa Lista}, ${3:Numero Indice}, ${4:Numero end Tamanho}, ${5:Data end DataModificacao}, ${6:Numero end HoraModificacao});",
+    "description": "Obtém informações adicionais sobre um item da lista, como tamanho, data de modif"
+  },
+  "FtpListaItemPermissoes": {
+    "prefix": "FtpListaItemPermissoes",
+    "body": "FtpListaItemPermissoes(${1:Alfa Ftp}, ${2:Alfa Lista}, ${3:Numero Indice}, ${4:Alfa End Proprietario}, ${5:Alfa End Grupo}, ${6:Alfa End Permissoes});",
+    "description": "Obtém informações sobre as permissões do item no servidor FTP."
+  },
+  "FtpListaQuantidade": {
+    "prefix": "FtpListaQuantidade",
+    "body": "FtpListaQuantidade(${1:Alfa Ftp}, ${2:Alfa Lista}, ${3:Numero end Quantidade});",
+    "description": "Retorna a quantidade de itens da lista."
+  },
+  "FtpListar": {
+    "prefix": "FtpListar",
+    "body": "FtpListar(${1:Alfa Ftp}, ${2:Alfa Diretorio}, ${3:Alfa Filtro}, ${4:Alfa end Lista});",
+    "description": "Permite listar os arquivos e diretórios do servidor FTP."
+  },
+  "FtpModoConexao": {
+    "prefix": "FtpModoConexao",
+    "body": "FtpModoConexao(${1:Alfa end Ftp}, ${2:Numero Modo});",
+    "description": "Define se a conexão ao servidor FTP é feita no modo passivo ou ativo. O modo pad"
+  },
+  "FtpModoErro": {
+    "prefix": "FtpModoErro",
+    "body": "FtpModoErro(${1:Alfa end Ftp}, ${2:Numero Modo});",
+    "description": "Quando alguma ação no FTP falhar, configura a forma como o erro deve ser retorna"
+  },
+  "FtpModoTransferencia": {
+    "prefix": "FtpModoTransferencia",
+    "body": "FtpModoTransferencia(${1:Alfa end Ftp}, ${2:Numero Modo});",
+    "description": "Define o modo de transferência utilizado para transferir os dados entre o servid"
+  },
+  "FtpProxy": {
+    "prefix": "FtpProxy",
+    "body": "FtpProxy(${1:Alfa end Ftp}, ${2:Numero TipoProxy}, ${3:Alfa Host}, ${4:Numero Porta}, ${5:Alfa Usuario}, ${6:Alfa Senha});",
+    "description": "Configura os parâmetros de proxy para a conexão com servidor FTP. Utilizar somen"
+  },
+  "FtpRenomear": {
+    "prefix": "FtpRenomear",
+    "body": "FtpRenomear(${1:Alfa Ftp}, ${2:Alfa DiretorioFtp}, ${3:Alfa Nome}, ${4:Alfa NovoNome});",
+    "description": "Permite renomear um diretório ou um arquivo do servidor FTP."
+  },
+  "FtpSetaSFTP(Alfa Ftp, Numero Valor)": {
+    "prefix": "FtpSetaSFTP(Alfa Ftp, Numero Valor)",
+    "body": "FtpSetaSFTP(Alfa Ftp, Numero Valor)(${1:Alfa Ftp}, ${2:Numero Valor});",
+    "description": "Permite o acesso a servidores SFTP através da LSP. Com exceção das funções FtpMo"
+  },
+  "FtpSSH(Alfa FTP, Alfa DiretorioSSH, Alfa SenhaSSH)": {
+    "prefix": "FtpSSH(Alfa FTP, Alfa DiretorioSSH, Alfa SenhaSSH)",
+    "body": "FtpSSH(Alfa FTP, Alfa DiretorioSSH, Alfa SenhaSSH)(${1:Alfa FTP}, ${2:Alfa DiretorioSSH}, ${3:Alfa SenhaSSH});",
+    "description": "Definido que a conexão para com o servidor será do tipo SFTP , é dada a opção de"
+  },
+  "FtpUltimoErro": {
+    "prefix": "FtpUltimoErro",
+    "body": "FtpUltimoErro(${1:Alfa end Erro});",
+    "description": "Retorna a mensagem de erro da última operação executada no FTP, caso tenha falha"
+  },
+  "FtpUpload": {
+    "prefix": "FtpUpload",
+    "body": "FtpUpload(${1:Alfa Ftp}, ${2:Alfa ArquivoLocal}, ${3:Alfa DiretorioFtp}, ${4:Alfa ArquivoFtp});",
+    "description": "Copia um arquivo local para um diretório do servidor FTP."
+  },
+  "GeraHash": {
+    "prefix": "GeraHash",
+    "body": "GeraHash(${1:aTexto}, ${2:aAlgoritmo}, ${3:aRetorno});",
+    "description": "Retorna um Hash do texto informado. Esta função não é recomendada para arquivos "
+  },
+  "GerarNonce": {
+    "prefix": "GerarNonce",
+    "body": "GerarNonce(${1:Alfa end Nonce});",
+    "description": "Gera o valor do campo Nonce , um número aleatório."
+  },
+  "GerarPwdDigest": {
+    "prefix": "GerarPwdDigest",
+    "body": "GerarPwdDigest(${1:Alfa Nonce}, ${2:Alfa Data}, ${3:Alfa Senha}, ${4:Alfa end PwdDigest});",
+    "description": "Gera o Digest da senha, a partir do Nonce , Data e senha, em formato base64."
+  },
+  "GeraSenha": {
+    "prefix": "GeraSenha",
+    "body": "GeraSenha(${1:aTamanho}, ${2:aSenha});",
+    "description": "Retorna uma sequência de caracteres alfanuméricos aleatoriamente."
+  },
+  "GeraToken": {
+    "prefix": "GeraToken",
+    "body": "GeraToken(${1:aNomeUsuario}, ${2:aAlgoritmo}, ${3:aChave}, ${4:aRetorno});",
+    "description": "Retorna um token criptografado. A String criptografada tem o formato DD/MM/YYYY "
+  },
+  "Gravar": {
+    "prefix": "Gravar",
+    "body": "Gravar(${1:Numero vObjArquivo}, ${2:Alfa vConteudo}, ${3:Numero vNumBytes});",
+    "description": "Escreve determinado número de bytes para um arquivo binário e retorna o número d"
+  },
+  "GravarNL": {
+    "prefix": "GravarNL",
+    "body": "GravarNL(${1:Numero vObjArquivo}, ${2:Alfa vConteudo});",
+    "description": "Grava uma linha em um arquivo texto."
+  },
+  "GravarNLEOL": {
+    "prefix": "GravarNLEOL",
+    "body": "GravarNLEOL(${1:Numero vObjArquivo}, ${2:Alfa vConteudo}, ${3:Logico vUseEOL});",
+    "description": "Grava uma linha em um arquivo texto com a opção de incluir a quebra de linha ao "
+  },
+  "HoraParaMinuto": {
+    "prefix": "HoraParaMinuto",
+    "body": "HoraParaMinuto(${1:hora}, ${2:minuto});",
+    "description": "Converte em minutos os valores que representam hora e minuto."
+  },
+  "HttpAlteraAutenticacaoProxy": {
+    "prefix": "HttpAlteraAutenticacaoProxy",
+    "body": "HttpAlteraAutenticacaoProxy(${1:Alfa Objeto}, ${2:Alfa Usuario}, ${3:Alfa Senha});",
+    "description": "Faz o inverso da função HttpLeAutenticacaoProxy , ou seja, altera os valores ao "
+  },
+  "HttpAlteraCabecalhoRequisicao": {
+    "prefix": "HttpAlteraCabecalhoRequisicao",
+    "body": "HttpAlteraCabecalhoRequisicao(${1:Alfa end Objeto}, ${2:Alfa Nome}, ${3:Alfa Valor});",
+    "description": "Altera os valores de cabeçalhos HTTP que serão enviados junto com a requisição. "
+  },
+  "HttpAlteraCodifCaracPadrao": {
+    "prefix": "HttpAlteraCodifCaracPadrao",
+    "body": "HttpAlteraCodifCaracPadrao(${1:Alfa end Objeto}, ${2:alfa Codificacao});",
+    "description": "Altera a codificação de caracteres que é usado por padrão nas respostas do servi"
+  },
+  "HttpAlteraConfiguracaoProxy": {
+    "prefix": "HttpAlteraConfiguracaoProxy",
+    "body": "HttpAlteraConfiguracaoProxy(${1:Alfa Objeto}, ${2:Numero UsarProxy}, ${3:Alfa Servidor}, ${4:Numero Porta}, ${5:Numero AutPorUsu});",
+    "description": "Faz o inverso da função HttpLeConfiguracaoProxy , ou seja, altera os valores ao "
+  },
+  "HttpAlteraConfiguracaoSSL": {
+    "prefix": "HttpAlteraConfiguracaoSSL",
+    "body": "HttpAlteraConfiguracaoSSL(${1:Alfa Objeto}, ${2:Numero SSL});",
+    "description": "Faz o inverso da função HttpLeConfiguracaoSSL , ou seja, altera o valor ao invés"
+  },
+  "HttpAlteraMostrarProgresso": {
+    "prefix": "HttpAlteraMostrarProgresso",
+    "body": "HttpAlteraMostrarProgresso(${1:Alfa Objeto}, ${2:Numero Mostrar});",
+    "description": "Faz o inverso da função HttpLeMostrarProgresso , ou seja, altera o valor ao invé"
+  },
+  "HttpAlteraRedirecionamento": {
+    "prefix": "HttpAlteraRedirecionamento",
+    "body": "HttpAlteraRedirecionamento(${1:Alfa Objeto}, ${2:Numero AceitaRedirecionamento});",
+    "description": "Especifica se as requisições realizadas devem tratar os redirecionamentos retorn"
+  },
+  "HttpConfigurarCertificado": {
+    "prefix": "HttpConfigurarCertificado",
+    "body": "HttpConfigurarCertificado(${1:Alfa end Objeto}, ${2:Alfa Certificado}, ${3:Alfa Senha});",
+    "description": "Permite configurar um certificado digital com cadeia certificadora e proteção po"
+  },
+  "HttpDelete": {
+    "prefix": "HttpDelete",
+    "body": "HttpDelete(${1:Alfa Objeto}, ${2:Alfa URL}, ${3:Alfa end HTML});",
+    "description": "Executa uma requisição HTTP usando o método DELETE. O método de requisição DELET"
+  },
+  "HttpDeleteBody": {
+    "prefix": "HttpDeleteBody",
+    "body": "HttpDeleteBody(${1:Alfa Objeto}, ${2:Alfa URL}, ${3:Alfa Dados}, ${4:Alfa end HTML});",
+    "description": "Executa uma requisição HTTP usando o método DELETE, porém permite enviar o parâm"
+  },
+  "HttpDesabilitaErroResposta": {
+    "prefix": "HttpDesabilitaErroResposta",
+    "body": "HttpDesabilitaErroResposta(${1:Alfa end Objeto});",
+    "description": "Desabilita a geração automática de erros de execução. Após esta chamada, nenhum "
+  },
+  "HttpDesabilitaSNI": {
+    "prefix": "HttpDesabilitaSNI",
+    "body": "HttpDesabilitaSNI(${1:Alfa Objeto});",
+    "description": "Responsável por desabilitar o SNI ( Server Name Indication ) na requisição HTTP."
+  },
+  "HttpDownload": {
+    "prefix": "HttpDownload",
+    "body": "HttpDownload(${1:Alfa Objeto}, ${2:Alfa URL}, ${3:Alfa Arquivo});",
+    "description": "Funciona da mesma maneira que a função HttpGet , porém o retorno não é na memóri"
+  },
+  "HttpGet": {
+    "prefix": "HttpGet",
+    "body": "HttpGet(${1:Alfa Objeto}, ${2:Alfa URL}, ${3:Alfa end HTML});",
+    "description": "Executa uma requisição HTTP (inclusive HTTPS) de acordo com a URL passada como p"
+  },
+  "HttpHabilitaErroResposta": {
+    "prefix": "HttpHabilitaErroResposta",
+    "body": "HttpHabilitaErroResposta(${1:Alfa end Objeto});",
+    "description": "Habilita a geração automática de erros de execução. Estes erros são gerados quan"
+  },
+  "HttpHabilitaSNI": {
+    "prefix": "HttpHabilitaSNI",
+    "body": "HttpHabilitaSNI(${1:Alfa Objeto});",
+    "description": "Responsável por habilitar o SNI ( Server Name Indication ) na requisição HTTP. O"
+  },
+  "HttpLeAutenticacaoProxy": {
+    "prefix": "HttpLeAutenticacaoProxy",
+    "body": "HttpLeAutenticacaoProxy(${1:Alfa Objeto}, ${2:Alfa end Usuário}, ${3:Alfa end Senha});",
+    "description": "Faz a leitura e retorna os valores do usuário e senha de autenticação no servido"
+  },
+  "HttpLeCabecalhoResposta": {
+    "prefix": "HttpLeCabecalhoResposta",
+    "body": "HttpLeCabecalhoResposta(${1:Alfa end Objeto}, ${2:Alfa Nome}, ${3:Alfa end Valor});",
+    "description": "Consulta os valores associados à cabeçalhos de respostas das requisições. Estes "
+  },
+  "HttpLeCodigoResposta": {
+    "prefix": "HttpLeCodigoResposta",
+    "body": "HttpLeCodigoResposta(${1:Alfa end Objeto}, ${2:numero end Codigo});",
+    "description": "Consulta o código de resposta de uma requisição enviada ao servidor. Está dispon"
+  },
+  "HttpLeConfiguracaoProxy": {
+    "prefix": "HttpLeConfiguracaoProxy",
+    "body": "HttpLeConfiguracaoProxy(${1:Alfa Objeto}, ${2:Numero end UsarProxy}, ${3:Alfa end Servidor}, ${4:Numero end Porta}, ${5:Numero end AutPorUsu});",
+    "description": "Faz a leitura do valor das propriedades Utilizar servidor proxy , Servidor , Por"
+  },
+  "HttpLeConfiguracaoSSL": {
+    "prefix": "HttpLeConfiguracaoSSL",
+    "body": "HttpLeConfiguracaoSSL(${1:Alfa Objeto}, ${2:Numero end SSL});",
+    "description": "Faz a leitura da propriedade Utilizar SSL do objeto HTTP e retorna o valor em SS"
+  },
+  "HttpLeContadorExcecoesProxy": {
+    "prefix": "HttpLeContadorExcecoesProxy",
+    "body": "HttpLeContadorExcecoesProxy(${1:Alfa Objeto}, ${2:Numero end Quantidade});",
+    "description": "Neste contexto, exceções de proxy são endereços (URLs) que podem ser acessadas s"
+  },
+  "HttpLeMostrarProgresso": {
+    "prefix": "HttpLeMostrarProgresso",
+    "body": "HttpLeMostrarProgresso(${1:Alfa Objeto}, ${2:Numero end Mostrar});",
+    "description": "Faz a leitura da propriedade Exibir progresso de download do objeto HTTP e retor"
+  },
+  "HttpNormalizaRetorno": {
+    "prefix": "HttpNormalizaRetorno",
+    "body": "HttpNormalizaRetorno(${1:Alfa end Objeto});",
+    "description": "Aplica a normalização Unicode C (composição canônica) na resposta HTTP para cara"
+  },
+  "HttpObjeto": {
+    "prefix": "HttpObjeto",
+    "body": "HttpObjeto(${1:Alfa end Objeto});",
+    "description": "Esta função retorna um objeto HTTP inicializado com as configurações definidas n"
+  },
+  "HttpPatch": {
+    "prefix": "HttpPatch",
+    "body": "HttpPatch(${1:Alfa end Objeto}, ${2:Alfa URL}, ${3:Alfa Dados}, ${4:Alfa end Retorno});",
+    "description": "Executa uma requisição HTTP usando o método PATCH. O método de requisição PATCH,"
+  },
+  "HttpPost": {
+    "prefix": "HttpPost",
+    "body": "HttpPost(${1:Alfa Objeto}, ${2:Alfa URL}, ${3:Alfa Dados}, ${4:Alfa end HTML});",
+    "description": "Executa uma requisição HTTP usando o método POST. O método de requisição POST, l"
+  },
+  "HttpPut": {
+    "prefix": "HttpPut",
+    "body": "HttpPut(${1:Alfa Objeto}, ${2:Alfa URL}, ${3:Alfa Dados}, ${4:Alfa end HTML});",
+    "description": "Executa uma requisição HTTP usando o método PUT. O método de requisição PUT, som"
+  },
+  "HttpSetaTimeout": {
+    "prefix": "HttpSetaTimeout",
+    "body": "HttpSetaTimeout(${1:Alfa Objeto}, ${2:Numero Timeout});",
+    "description": "Atribui um timeout (tempo de espera) em segundos para uma requisição HTTP, inclu"
+  },
+  "HttpSetAttachment": {
+    "prefix": "HttpSetAttachment",
+    "body": "HttpSetAttachment(${1:Alfa end Objeto}, ${2:Alfa CaminhoArquivo});",
+    "description": "Permite o envio de arquivos locais no corpo de uma requisição HTTP, disponível n"
+  },
+  "ICalAdicParticipante": {
+    "prefix": "ICalAdicParticipante",
+    "body": "ICalAdicParticipante(${1:alfa end pCal}, ${2:alfa pParticipante});",
+    "description": "Adiciona participantes a um compromisso."
+  },
+  "ICalAgendar": {
+    "prefix": "ICalAgendar",
+    "body": "ICalAgendar(${1:alfa end pCal});",
+    "description": "Efetua o agendamento de um compromisso."
+  },
+  "ICalCancelar": {
+    "prefix": "ICalCancelar",
+    "body": "ICalCancelar(${1:alfa end pCal});",
+    "description": "Cancela um compromisso."
+  },
+  "ICalDefConteudo": {
+    "prefix": "ICalDefConteudo",
+    "body": "ICalDefConteudo(${1:alfa end pCal}, ${2:alfa pAssunto}, ${3:alfa pDescricao});",
+    "description": "Define o assunto e a descrição de um compromisso."
+  },
+  "ICalDefID": {
+    "prefix": "ICalDefID",
+    "body": "ICalDefID(${1:alfa end pCal}, ${2:alfa pID});",
+    "description": "Define o identificador do compromisso."
+  },
+  "ICalDefLembrete": {
+    "prefix": "ICalDefLembrete",
+    "body": "ICalDefLembrete(${1:alfa end pCal}, ${2:numero pQtd}, ${3:alfa pUnidade});",
+    "description": "Define o tempo para o lembrete do compromisso."
+  },
+  "ICalDefLocalizacao": {
+    "prefix": "ICalDefLocalizacao",
+    "body": "ICalDefLocalizacao(${1:alfa end pCal}, ${2:alfa pLocalizacao});",
+    "description": "Define o local do compromisso. Exemplo: 2º andar, sala 01."
+  },
+  "ICalDefOrganizador": {
+    "prefix": "ICalDefOrganizador",
+    "body": "ICalDefOrganizador(${1:alfa end PCal}, ${2:alfa pOrganizador});",
+    "description": "Define o organizador de um compromisso."
+  },
+  "ICalDefPeriodo": {
+    "prefix": "ICalDefPeriodo",
+    "body": "ICalDefPeriodo(${1:alfa end pCal}, ${2:numero pDataInicio}, ${3:numero pHoraInicio}, ${4:numero pDataFim}, ${5:numero pHoraFim});",
+    "description": "Define a data/hora inicial e final de um compromisso."
+  },
+  "ICalLimparParticipantes": {
+    "prefix": "ICalLimparParticipantes",
+    "body": "ICalLimparParticipantes(${1:alfa end pCal});",
+    "description": "Remove todos os participantes da lista de participantes do compromisso."
+  },
+  "ICalNovo": {
+    "prefix": "ICalNovo",
+    "body": "ICalNovo(${1:alfa end pCal});",
+    "description": "Cria um novo compromisso."
+  },
+  "ICalObtID": {
+    "prefix": "ICalObtID",
+    "body": "ICalObtID(${1:alfa end pCal}, ${2:alfa end pID});",
+    "description": "Permite obter o identificador de um compromisso. Este identificador pode ser usa"
+  },
+  "InsClauSQLCampoDireto": {
+    "prefix": "InsClauSQLCampoDireto",
+    "body": "InsClauSQLCampoDireto(${1:Alfa SectionName}, ${2:Alfa Campo});",
+    "description": "Esta função insere um campo novo no SELECT que poderá ser utilizado para agrupam"
+  },
+  "InsClauSQLGroupBy": {
+    "prefix": "InsClauSQLGroupBy",
+    "body": "InsClauSQLGroupBy(${1:Alfa SectionName}, ${2:Alfa GroupByClau});",
+    "description": "Esta função insere uma cláusula GROUP BY no SELECT da seção passada como parâmet"
+  },
+  "InsClauSQLOrderBy": {
+    "prefix": "InsClauSQLOrderBy",
+    "body": "InsClauSQLOrderBy(${1:\"Seção Detalhe\"}, ${2:Variavel});",
+    "description": "Esta função inclui uma cláusula de ordenação no código SQL, montado pelo gerador"
+  },
+  "InsEspAlinhDireita": {
+    "prefix": "InsEspAlinhDireita",
+    "body": "InsEspAlinhDireita(${1:Valor});",
+    "description": "Esta função insere espaços a direita de todos os controles no modelo. Deve ser u"
+  },
+  "IntParaAlfa": {
+    "prefix": "IntParaAlfa",
+    "body": "IntParaAlfa(${1:Num_Origem}, ${2:Alfa_Destino});",
+    "description": "Converte um número para formato alfanumérico. Este valor numérico está limitado "
+  },
+  "JWTConfigurar": {
+    "prefix": "JWTConfigurar",
+    "body": "JWTConfigurar(${1:Alfa end Objeto}, ${2:Alfa Payload}, ${3:Alfa ChaveSecreta}, ${4:Numero TempoValidade});",
+    "description": "Retorna um objeto que reepresentará um JWT. Recebe um payload que conterá as cha"
+  },
+  "JWTCriar": {
+    "prefix": "JWTCriar",
+    "body": "JWTCriar(${1:Alfa end Objeto}, ${2:Alfa Algoritmo});",
+    "description": "Retorna um objeto que representará um JWT. O algoritmo utilizado para criar a fu"
+  },
+  "JWTGerar": {
+    "prefix": "JWTGerar",
+    "body": "JWTGerar(${1:Alfa end Objeto}, ${2:Alfa end Token});",
+    "description": "Retorna um objeto que representará um JWT. Retorna o JSON Web Token."
+  },
+  "Ler": {
+    "prefix": "Ler",
+    "body": "Ler(${1:Numero vObjArquivo}, ${2:Alfa end vLinha}, ${3:Numero vNumBytes});",
+    "description": "Lê determinado números de bytes do arquivo binário indicado. Esta função retorna"
+  },
+  "LerNL": {
+    "prefix": "LerNL",
+    "body": "LerNL(${1:Numero vObjArquivo}, ${2:Alfa end vLinha});",
+    "description": "Nota Função disponível para os sistemas Gestão Empresarial PME | GO UP , Gestão "
+  },
+  "LerPosicaoAlfa": {
+    "prefix": "LerPosicaoAlfa",
+    "body": "LerPosicaoAlfa(${1:Origem}, ${2:Destino}, ${3:Posicao});",
+    "description": "Identifica qual caracter está em determinada posição do campo/variável de origem"
+  },
+  "LimpaDadosGrafico": {
+    "prefix": "LimpaDadosGrafico",
+    "body": "LimpaDadosGrafico(${1:Alfa ControlName});",
+    "description": "Esta função possibilita que um componente do tipo gráfico seja zerado e reutiliz"
+  },
+  "LimparValorCampoSGI": {
+    "prefix": "LimparValorCampoSGI",
+    "body": "LimparValorCampoSGI(${1:Alfa NomeComponente});",
+    "description": "Limpa o valor do componente do formulário SGI X-Window ativo. O componente deve "
+  },
+  "LimpHhaDadosGrade": {
+    "prefix": "LimpHhaDadosGrade",
+    "body": "LimpHhaDadosGrade(${1:Alfa ControlName});",
+    "description": "LimpHhaDadosGrade"
+  },
+  "LinhasArquivo": {
+    "prefix": "LinhasArquivo",
+    "body": "LinhasArquivo(${1:caminhoNomeArquivo}, ${2:linhasEmBranco});",
+    "description": "Leitura da quantidade de linhas existentes em um determinado arquivo."
+  },
+  "ListaItem": {
+    "prefix": "ListaItem",
+    "body": "ListaItem(${1:Alfa Lista}, ${2:Alfa Separador}, ${3:Numero Indice}, ${4:Alfa End Valor});",
+    "description": "Retorna o valor de um item de uma lista de valores concatenados por um caracter "
+  },
+  "ListaQuantidade": {
+    "prefix": "ListaQuantidade",
+    "body": "ListaQuantidade(${1:xLista}, ${2:xSeparador});",
+    "description": "Retorna a quantidade de itens de uma lista de valores concatenados por um caract"
+  },
+  "ListaSecao": {
+    "prefix": "ListaSecao",
+    "body": "ListaSecao(${1:Seção});",
+    "description": "Esta função lista uma seção adicional do modelo a partir de um evento ou regra."
+  },
+  "Mensagem": {
+    "prefix": "Mensagem",
+    "body": "Mensagem(${1:tipoMensagem}, ${2:descricaoMensagem});",
+    "description": "Apresenta a mensagem em tela de acordo com a parametrização do tipo de retorno e"
+  },
+  "MontarSQLHistorico": {
+    "prefix": "MontarSQLHistorico",
+    "body": "MontarSQLHistorico(${1:\"Tabela\"}, ${2:Data}, ${3:xretorno});",
+    "description": "Esta função monta o comando SQL para uso com os históricos do sistema, com base "
+  },
+  "ObtemIdiomaAtivo": {
+    "prefix": "ObtemIdiomaAtivo",
+    "body": "ObtemIdiomaAtivo(${1:valorIdioma});",
+    "description": "Retorna o código do idioma utilizado pelo usuário."
+  },
+  "ObtemValorParam": {
+    "prefix": "ObtemValorParam",
+    "body": "ObtemValorParam(${1:alfa Params}, ${2:alfa NomeParam}, ${3:alfa end ValorAlfa});",
+    "description": "Esta função deve ser usada para obter os valores individuais de retorno da Store"
+  },
+  "ObterVersaoSistema": {
+    "prefix": "ObterVersaoSistema",
+    "body": "ObterVersaoSistema(${1:majorVersion}, ${2:minorVersion}, ${3:release}, ${4:build});",
+    "description": "Esta função retorna a versão do sistema."
+  },
+  "OcultarBarraProgressoRelatorio": {
+    "prefix": "OcultarBarraProgressoRelatorio",
+    "body": "OcultarBarraProgressoRelatorio(${1:Alfa Ocultar});",
+    "description": "Responsável por ocultar a barra de progresso padrão durante a execução de relató"
+  },
+  "PosicaoAlfa": {
+    "prefix": "PosicaoAlfa",
+    "body": "PosicaoAlfa(${1:Texto_Pesquisa}, ${2:Campo_Pesquisa}, ${3:Posicao});",
+    "description": "Procura por uma parte de texto dentro de um campo/variável do tipo Alfa , retorn"
+  },
+  "Prop_ContemModulo": {
+    "prefix": "Prop_ContemModulo",
+    "body": "Prop_ContemModulo(${1:codigoSistema}, ${2:codigoModulo}, ${3:retorno});",
+    "description": "Retorna se a proprietária ativa contém o código do módulo informado para um sist"
+  },
+  "Prop_ContemSistema": {
+    "prefix": "Prop_ContemSistema",
+    "body": "Prop_ContemSistema(${1:codigoSistema}, ${2:retorno});",
+    "description": "Retorna se a proprietária ativa contém o código de sistema informado."
+  },
+  "Prop_ModuloAtivo": {
+    "prefix": "Prop_ModuloAtivo",
+    "body": "Prop_ModuloAtivo(${1:vSistema}, ${2:vIndice}, ${3:vAtivo});",
+    "description": "Retorna se um determinado módulo está ativo ou não pelo seu índice."
+  },
+  "Prop_ModuloWeb": {
+    "prefix": "Prop_ModuloWeb",
+    "body": "Prop_ModuloWeb(${1:vSistema}, ${2:vIndice}, ${3:vModuloWeb});",
+    "description": "Verifica se é um módulo é WEB."
+  },
+  "Prop_ObterCodigoCliente": {
+    "prefix": "Prop_ObterCodigoCliente",
+    "body": "Prop_ObterCodigoCliente(${1:Codigo_Cliente});",
+    "description": "Retorna o código do cliente da proprietária."
+  },
+  "Prop_ObterDataValidade": {
+    "prefix": "Prop_ObterDataValidade",
+    "body": "Prop_ObterDataValidade(${1:vData});",
+    "description": "Data de validade da cópia."
+  },
+  "Prop_ObterDataValidadeModulo": {
+    "prefix": "Prop_ObterDataValidadeModulo",
+    "body": "Prop_ObterDataValidadeModulo(${1:vSistema}, ${2:vIndice}, ${3:vData});",
+    "description": "Data de validade do módulo."
+  },
+  "Prop_ObterNomeCliente": {
+    "prefix": "Prop_ObterNomeCliente",
+    "body": "Prop_ObterNomeCliente(${1:Nome_Cliente});",
+    "description": "Retorna o nome do cliente da proprietária."
+  },
+  "Prop_ObterNomeModulo": {
+    "prefix": "Prop_ObterNomeModulo",
+    "body": "Prop_ObterNomeModulo(${1:vSistema}, ${2:vIndice}, ${3:vNome});",
+    "description": "Retorna o nome de um módulo pelo seu índice."
+  },
+  "Prop_ObterQtdInstanciasModWeb": {
+    "prefix": "Prop_ObterQtdInstanciasModWeb",
+    "body": "Prop_ObterQtdInstanciasModWeb(${1:vSistema}, ${2:vIndice}, ${3:vQdeInstancia}, ${4:vQdeAgendador}, ${5:vQdeSID});",
+    "description": "Quantidade de instâncias WEB para um determinado módulo."
+  },
+  "Prop_ObterQtdLicencasModulo": {
+    "prefix": "Prop_ObterQtdLicencasModulo",
+    "body": "Prop_ObterQtdLicencasModulo(${1:vSistema}, ${2:vIndice}, ${3:vQdeGeral}, ${4:vQdeUsuario});",
+    "description": "Quantidade de licenças de cada módulo (colaboradores para o Gestão de Pessoas , "
+  },
+  "Prop_ObterQtdModulos": {
+    "prefix": "Prop_ObterQtdModulos",
+    "body": "Prop_ObterQtdModulos(${1:vSistema}, ${2:vQuantidade});",
+    "description": "Retorna a quantidade de módulos adquiridos pelo cliente."
+  },
+  "Prop_ObterQtdUsuariosSistema": {
+    "prefix": "Prop_ObterQtdUsuariosSistema",
+    "body": "Prop_ObterQtdUsuariosSistema(${1:vSistema}, ${2:vQuantidade});",
+    "description": "Quantidade de usuários do sistema."
+  },
+  "ProximaPagina": {
+    "prefix": "ProximaPagina",
+    "body": "ProximaPagina(${1:Alfa Secao}, ${2:Numero End Retorno});",
+    "description": "Esta função permite verificar se uma determinada seção será impressa na próxima "
+  },
+  "RestoDivisao": {
+    "prefix": "RestoDivisao",
+    "body": "RestoDivisao(${1:Dividendo}, ${2:Divisor}, ${3:Resto});",
+    "description": "Retorna o resto da divisão de um número por outro. Os valores de entrada devem s"
+  },
+  "RetornaValorCFG": {
+    "prefix": "RetornaValorCFG",
+    "body": "RetornaValorCFG(${1:Alfa aChave}, ${2:Alfa End aRetorno});",
+    "description": "Responsável por retornar para a regra o valor de uma determinada chave da Centra"
+  },
+  "SegEntAdicGrp": {
+    "prefix": "SegEntAdicGrp",
+    "body": "SegEntAdicGrp(${1:alfa end aObjeto}, ${2:numero aCodGrp});",
+    "description": "Esta função adiciona uma permissão de acesso ao grupo para o usuário e o retorna"
+  },
+  "SegEntCodigo": {
+    "prefix": "SegEntCodigo",
+    "body": "SegEntCodigo(${1:alfa aObjeto});",
+    "description": "Esta função retorna o código do usuário/grupo."
+  },
+  "SegEntDatCri": {
+    "prefix": "SegEntDatCri",
+    "body": "SegEntDatCri(${1:alfa aObjeto});",
+    "description": "Esta função retorna a data de criação do usuário/grupo."
+  },
+  "SegEntDesc": {
+    "prefix": "SegEntDesc",
+    "body": "SegEntDesc(${1:alfa aObjeto}, ${2:alfa end aDesc});",
+    "description": "Esta função retorna a descrição do usuário/grupo."
+  },
+  "SegEntEhMembro": {
+    "prefix": "SegEntEhMembro",
+    "body": "SegEntEhMembro(${1:alfa aObjeto}, ${2:numero aCodGrp});",
+    "description": "Esta função indica se o usuário/grupo é membro de um determinado grupo. Caso sej"
+  },
+  "SegEntExistePorCodigo": {
+    "prefix": "SegEntExistePorCodigo",
+    "body": "SegEntExistePorCodigo(${1:Numero aCodigo});",
+    "description": "Essa função verifica pelo código se o usuário/grupo existe."
+  },
+  "SegEntExistePorNome": {
+    "prefix": "SegEntExistePorNome",
+    "body": "SegEntExistePorNome(${1:Alfa aNome});",
+    "description": "Essa função verifica pelo nome se o usuário/grupo existe."
+  },
+  "SegEntGrava": {
+    "prefix": "SegEntGrava",
+    "body": "SegEntGrava(${1:alfa aObjeto});",
+    "description": "Após todas as funções de criação e manipulação de opções de usuários/grupos esta"
+  },
+  "SegEntGrp": {
+    "prefix": "SegEntGrp",
+    "body": "SegEntGrp(${1:alfa aObjeto}, ${2:numero aIndex});",
+    "description": "Esta função retorna o código do grupo do usuário/grupo."
+  },
+  "SegEntLe": {
+    "prefix": "SegEntLe",
+    "body": "SegEntLe(${1:numero aCodigo}, ${2:alfa end aObjeto});",
+    "description": "Lê uma entidade (ou seja, um usuário ou grupo) a partir de seu código."
+  },
+  "SegEntLeCodigo": {
+    "prefix": "SegEntLeCodigo",
+    "body": "SegEntLeCodigo(${1:alfa aNome});",
+    "description": "Retorna o código de uma entidade a partir de seu nome. É útil para obter o códig"
+  },
+  "SegEntLePorNome": {
+    "prefix": "SegEntLePorNome",
+    "body": "SegEntLePorNome(${1:alfa aNome}, ${2:alfa end aObjeto});",
+    "description": "Lê uma entidade (ou seja, um usuário ou grupo) a partir de seu nome."
+  },
+  "SegEntPermGeradores": {
+    "prefix": "SegEntPermGeradores",
+    "body": "SegEntPermGeradores(${1:alfa aObjeto}, ${2:alfa aNomeModelo}, ${3:alfa aTipoModelo}, ${4:alfa aTipoPermissao}, ${5:alfa end aRetornoPermissao});",
+    "description": "Esta função retorna a permissão que o usuário ou grupo informado tem, para execu"
+  },
+  "SegEntQtdGrp": {
+    "prefix": "SegEntQtdGrp",
+    "body": "SegEntQtdGrp(${1:alfa aObjeto});",
+    "description": "Esta função retorna a quantidade de grupos do usuário/grupo."
+  },
+  "SegEntRemovePermTela": {
+    "prefix": "SegEntRemovePermTela",
+    "body": "SegEntRemovePermTela(${1:alfa aObjeto}, ${2:alfa aNomeTela});",
+    "description": "Remove as permissões de tela."
+  },
+  "SegEntRemvGrp": {
+    "prefix": "SegEntRemvGrp",
+    "body": "SegEntRemvGrp(${1:alfa end aObjeto}, ${2:numero aCodGrp});",
+    "description": "Esta função remove um grupo do usuário/grupo e o retorna sem o grupo."
+  },
+  "SegEntSetaDesc": {
+    "prefix": "SegEntSetaDesc",
+    "body": "SegEntSetaDesc(${1:alfa end aObjeto}, ${2:alfa aDesc});",
+    "description": "Esta função seta a descrição do usuário/grupo e o retorna com a descrição defini"
+  },
+  "SegEntSetaNome": {
+    "prefix": "SegEntSetaNome",
+    "body": "SegEntSetaNome(${1:alfa end aObjeto}, ${2:alfa aNovoNome});",
+    "description": "Após criar o usuário/grupo, esta função seta o nome deste usuário/grupo e o reto"
+  },
+  "SegEntSetaPermGeradores": {
+    "prefix": "SegEntSetaPermGeradores",
+    "body": "SegEntSetaPermGeradores(${1:alfa aObjeto}, ${2:alfa aNomeModelo}, ${3:alfa aTipoModelo}, ${4:alfa aTipoPermissao}, ${5:alfa end aPermissao});",
+    "description": "Esta função altera a permissão que o usuário ou grupo informado tem, para execut"
+  },
+  "SegGrpAdicMem": {
+    "prefix": "SegGrpAdicMem",
+    "body": "SegGrpAdicMem(${1:alfa end aObjeto}, ${2:numero aCodMem});",
+    "description": "Esta função adiciona um usuário em um grupo e retorna o grupo."
+  },
+  "SegGrpCria": {
+    "prefix": "SegGrpCria",
+    "body": "SegGrpCria(${1:alfa end aObjeto});",
+    "description": "Esta função cria um grupo de usuários e retorna o grupo criado."
+  },
+  "SegGrpEhMembro": {
+    "prefix": "SegGrpEhMembro",
+    "body": "SegGrpEhMembro(${1:Alfa aObjUsuario}, ${2:Numero aCodGrupo});",
+    "description": "Esta função verifica se um usuário é membro de um determinado grupo. Caso seja, "
+  },
+  "SegGrpMem": {
+    "prefix": "SegGrpMem",
+    "body": "SegGrpMem(${1:alfa aObjeto}, ${2:numero aIndex});",
+    "description": "Esta função retorna o código do usuário/grupo do grupo."
+  },
+  "SegGrpQtdMem": {
+    "prefix": "SegGrpQtdMem",
+    "body": "SegGrpQtdMem(${1:alfa aObjeto});",
+    "description": "Esta função retorna a quantidade de usuários/grupos do grupo."
+  },
+  "SegGrpRemvMem": {
+    "prefix": "SegGrpRemvMem",
+    "body": "SegGrpRemvMem(${1:alfa end aObjeto}, ${2:numero aCodMem});",
+    "description": "Esta função remove um usuário de um grupo e retorna o grupo."
+  },
+  "SegQtdUsuGrpAcs": {
+    "prefix": "SegQtdUsuGrpAcs",
+    "body": "SegQtdUsuGrpAcs(${1:alfa aObjeto});",
+    "description": "Esta função retorna a quantidade de grupo de acesso do usuário."
+  },
+  "SegUsuAtivado": {
+    "prefix": "SegUsuAtivado",
+    "body": "SegUsuAtivado(${1:alfa aObjeto});",
+    "description": "Esta função indica se o acesso ao usuário está desativado. Caso esteja, o retorn"
+  },
+  "SegUsuCria": {
+    "prefix": "SegUsuCria",
+    "body": "SegUsuCria(${1:alfa end aObjeto});",
+    "description": "Cria um novo Usuário, retornando o Usuário com todas as suas especificações."
+  },
+  "SegUsuDatBlo": {
+    "prefix": "SegUsuDatBlo",
+    "body": "SegUsuDatBlo(${1:alfa aObjeto});",
+    "description": "Esta função retorna a Data de Bloqueio do usuário."
+  },
+  "SegUsuDatExp": {
+    "prefix": "SegUsuDatExp",
+    "body": "SegUsuDatExp(${1:alfa aObjeto});",
+    "description": "Esta função retorna a data de expiração da conta do usuário."
+  },
+  "SegUsuDesbloqueia": {
+    "prefix": "SegUsuDesbloqueia",
+    "body": "SegUsuDesbloqueia(${1:alfa end aObjeto});",
+    "description": "Esta função desbloqueia um usuário que foi bloqueado através da política de bloq"
+  },
+  "SegUsuEmail": {
+    "prefix": "SegUsuEmail",
+    "body": "SegUsuEmail(${1:alfa aObjeto; Alfa end aEmail});",
+    "description": "Esta função retorna o e-mail do usuário."
+  },
+  "SegUsuExigeAltSenha": {
+    "prefix": "SegUsuExigeAltSenha",
+    "body": "SegUsuExigeAltSenha(${1:alfa aObjeto});",
+    "description": "Esta função indica se o usuário precisa alterar a senha após o primeiro logon. C"
+  },
+  "SegUsuGrpAcs": {
+    "prefix": "SegUsuGrpAcs",
+    "body": "SegUsuGrpAcs(${1:alfa aObjeto});",
+    "description": "Esta função retorna o código do primeiro grupo de acesso do usuário."
+  },
+  "SegUsuNomeComp": {
+    "prefix": "SegUsuNomeComp",
+    "body": "SegUsuNomeComp(${1:alfa aObjeto}, ${2:alfa end aNome});",
+    "description": "Esta função retorna em o nome completo do usuário/grupo."
+  },
+  "SegUsuPolBloqueio": {
+    "prefix": "SegUsuPolBloqueio",
+    "body": "SegUsuPolBloqueio(${1:alfa aObjeto});",
+    "description": "Esta função retorna o código da política de bloqueio do usuário ."
+  },
+  "SegUsuPolDurSenha": {
+    "prefix": "SegUsuPolDurSenha",
+    "body": "SegUsuPolDurSenha(${1:alfa aObjeto});",
+    "description": "Esta função retorna o código da Política de Duração de Senhas do usuário."
+  },
+  "SegUsuPolHisSenha": {
+    "prefix": "SegUsuPolHisSenha",
+    "body": "SegUsuPolHisSenha(${1:alfa aObjeto});",
+    "description": "Esta função retorna o código da política de senhas antigas do usuário."
+  },
+  "SegUsuSetaAtivado": {
+    "prefix": "SegUsuSetaAtivado",
+    "body": "SegUsuSetaAtivado(${1:alfa end aObjeto}, ${2:numero aValor});",
+    "description": "Esta função seta a opção Conta Desabilitada do usuário e o retorna com a opção d"
+  },
+  "SegUsuSetaDatExp": {
+    "prefix": "SegUsuSetaDatExp",
+    "body": "SegUsuSetaDatExp(${1:alfa end aObjeto}, ${2:numero aValor});",
+    "description": "Esta função seta a data de expiração para a conta do usuário e o retorna com a d"
+  },
+  "SegUsuSetaEmail": {
+    "prefix": "SegUsuSetaEmail",
+    "body": "SegUsuSetaEmail(${1:alfa aObjeto; Alfa aEmail});",
+    "description": "Esta função seta o e-mail de determinado usuário."
+  },
+  "SegUsuSetaExigeAltSenha": {
+    "prefix": "SegUsuSetaExigeAltSenha",
+    "body": "SegUsuSetaExigeAltSenha(${1:alfa end aObjeto}, ${2:numero aValor});",
+    "description": "Esta função seta a opção Usuário deve Alterar Senha no Próximo Logon do Usuário "
+  },
+  "SegUsuSetaGrpAcs": {
+    "prefix": "SegUsuSetaGrpAcs",
+    "body": "SegUsuSetaGrpAcs(${1:alfa end aObjeto}, ${2:numero aValor});",
+    "description": "Esta função seta um grupo de acesso do usuário e o retorna o usuário com o grupo"
+  },
+  "SegUsuSetaNaoExp": {
+    "prefix": "SegUsuSetaNaoExp",
+    "body": "SegUsuSetaNaoExp(${1:alfa aObjeto});",
+    "description": "Esta função retira a data de expiração de determinado usuário."
+  },
+  "SegUsuSetaNomeComp": {
+    "prefix": "SegUsuSetaNomeComp",
+    "body": "SegUsuSetaNomeComp(${1:alfa end aObjeto}, ${2:alfa aNome});",
+    "description": "Esta função seta o Nome Completo do Usuário e o retorna com o nome completo defi"
+  },
+  "SegUsuSetaPolDurSenha": {
+    "prefix": "SegUsuSetaPolDurSenha",
+    "body": "SegUsuSetaPolDurSenha(${1:alfa end aObjeto}, ${2:numero aValor});",
+    "description": "Esta função seta o código da Política de Duração de Senhas do usuário e o retorn"
+  },
+  "SegUsuSetaPolHisSenha": {
+    "prefix": "SegUsuSetaPolHisSenha",
+    "body": "SegUsuSetaPolHisSenha(${1:alfa end aObjeto}, ${2:numero aValor});",
+    "description": "Esta função seta o código da política de senhas antigas do usuário e o retorna c"
+  },
+  "SegUsuSetaSenha": {
+    "prefix": "SegUsuSetaSenha",
+    "body": "SegUsuSetaSenha(${1:alfa end aObjeto}, ${2:alfa aSenha});",
+    "description": "Esta função seta a senha do usuário e o retorna com a senha definida."
+  },
+  "SegUsuUltLogon": {
+    "prefix": "SegUsuUltLogon",
+    "body": "SegUsuUltLogon(${1:alfa aObjeto}, ${2:data end aData}, ${3:numero end aHora});",
+    "description": "Esta função retorna a data e a hora do último logon do usuário informado. O usuá"
+  },
+  "SelecionaImpressora": {
+    "prefix": "SelecionaImpressora",
+    "body": "SelecionaImpressora(${1:Alfa pNomeImp});",
+    "description": "Esta função define a impressora padrão para o modelo."
+  },
+  "SQL_AbrirCursor": {
+    "prefix": "SQL_AbrirCursor",
+    "body": "SQL_AbrirCursor(${1:Alfa Objeto});",
+    "description": "Função que abre o cursor (depois de informado o comando  SQL a ser utilizado, qu"
+  },
+  "SQL_DefinirComando": {
+    "prefix": "SQL_DefinirComando",
+    "body": "SQL_DefinirComando(${1:Alfa objeto}, ${2:Alfa comando});",
+    "description": "Função que aplica o comando SQL para o cursor passado como parâmetro. Aqui é fei"
+  },
+  "SQL_DefinirData": {
+    "prefix": "SQL_DefinirData",
+    "body": "SQL_DefinirData(${1:Alfa Objeto}, ${2:Alfa Campo}, ${3:Data Valor});",
+    "description": "Função que define um valor do tipo data ou date para o parâmetro dentro do coman"
+  },
+  "SQL_DefinirFlutuante": {
+    "prefix": "SQL_DefinirFlutuante",
+    "body": "SQL_DefinirFlutuante(${1:Alfa Objeto}, ${2:Alfa Campo}, ${3:Numero Valor});",
+    "description": "Função que define um valor do tipo flutuante ou float (Fracionado Ex: 1,5) para "
+  },
+  "SQL_RetornarFlutuante": {
+    "prefix": "SQL_RetornarFlutuante",
+    "body": "SQL_RetornarFlutuante(${1:Alfa Objeto}, ${2:Alfa Campo}, ${3:Numero end Valor});",
+    "description": "Função que retorna um valor flutuante (fracionado, por exemplo 1,5) de um campo "
+  },
+  "SQL_UsarSQLSenior2": {
+    "prefix": "SQL_UsarSQLSenior2",
+    "body": "SQL_UsarSQLSenior2(${1:Alfa Objeto}, ${2:Numero usar});",
+    "description": "Informa se o comando a ser definido para o cursor utiliza a sintaxe de linguagem"
+  },
+  "TamanhoAlfa": {
+    "prefix": "TamanhoAlfa",
+    "body": "TamanhoAlfa(${1:Origem}, ${2:Tamanho});",
+    "description": "Verifica o tamanho do campo Alfa especificado em Origem."
+  },
+  "TrocaString": {
+    "prefix": "TrocaString",
+    "body": "TrocaString(${1:Alfa aStrIni}, ${2:Alfa aStrOut}, ${3:Alfa aStrIn}, ${4:Alfa End aStrFim});",
+    "description": "Procura por um trecho específico dentro de um texto e o substitui, retornando um"
+  },
+  "Truncar": {
+    "prefix": "Truncar",
+    "body": "Truncar(${1:valor});",
+    "description": "Trunca um número para inteiro, removendo a parte fracionária do número."
+  },
+  "VerificaAbaAtiva": {
+    "prefix": "VerificaAbaAtiva",
+    "body": "VerificaAbaAtiva(${1:Alfa aDescAba});",
+    "description": "Verifica, pela descrição passada por parâmetro, se essa é a descrição da guia at"
+  },
+  "VrfAbrA": {
+    "prefix": "VrfAbrA",
+    "body": "VrfAbrA(${1:valor}, ${2:abrangencia});",
+    "description": "Verifica se um determinado valor está contido em uma abrangência especificada."
+  },
+  "VrfAbrN": {
+    "prefix": "VrfAbrN",
+    "body": "VrfAbrN(${1:valor}, ${2:abrangencia});",
+    "description": "Verifica se um determinado valor numérico está contido em uma abrangência especi"
+  },
+  "WAdicionaListaErros": {
+    "prefix": "WAdicionaListaErros",
+    "body": "WAdicionaListaErros(${1:Alfa Campo}, ${2:Alfa MsgErro});",
+    "description": "Adiciona um erro na Lista de Erros."
+  },
+  "WAdicionanoHTML": {
+    "prefix": "WAdicionanoHTML",
+    "body": "WAdicionanoHTML(${1:Alfa Valor}, ${2:Alfa end HTML}, ${3:Alfa Marcador});",
+    "description": "Adiciona uma string no HTML através de um identificador."
+  },
+  "WAlteraValorCampo": {
+    "prefix": "WAlteraValorCampo",
+    "body": "WAlteraValorCampo(${1:Alfa NomeValor}, ${2:Alfa ValorCampo});",
+    "description": "Altera um valor na lista de campos que foram enviados ( get ou post ) através de"
+  },
+  "WCheckValCheckBox": {
+    "prefix": "WCheckValCheckBox",
+    "body": "WCheckValCheckBox(${1:Alfa Campo}, ${2:Alfa Descricao}, ${3:Alfa end Retorno});",
+    "description": "Retorna um campo do tipo CheckBox passado pelo HTML. Se o campo não for válido, "
+  },
+  "WCheckValData": {
+    "prefix": "WCheckValData",
+    "body": "WCheckValData(${1:Alfa Campo}, ${2:Alfa Descricao}, ${3:Numero end Retorno}, ${4:Alfa Opcional});",
+    "description": "Retorna um campo Data passado pelo HTML. Se o campo não for válido, retorna 0 (z"
+  },
+  "WCheckValDouble": {
+    "prefix": "WCheckValDouble",
+    "body": "WCheckValDouble(${1:Alfa Campo}, ${2:Alfa Descricao}, ${3:Numero end Retorno}, ${4:Alfa Opcional}, ${5:Numero TamMax});",
+    "description": "Retorna um campo ponto flutuante passado pelo HTML. Se o campo não for válido, r"
+  },
+  "WCheckValInteger": {
+    "prefix": "WCheckValInteger",
+    "body": "WCheckValInteger(${1:Alfa Campo}, ${2:Alfa Descricao}, ${3:Numero end Retorno}, ${4:Alfa Opcional}, ${5:Numero TamMax});",
+    "description": "Retorna um campo inteiro passado pelo HTML. Se o campo não for válido, retorna 0"
+  },
+  "WCheckValString": {
+    "prefix": "WCheckValString",
+    "body": "WCheckValString(${1:Alfa Campo}, ${2:Alfa Descricao}, ${3:Alfa end Retorno}, ${4:Alfa Opcional}, ${5:Numero TamMax});",
+    "description": "Retorna um campo caracter passado pelo HTML. Se o campo não for válido ou for ma"
+  },
+  "WFEnviaResposta": {
+    "prefix": "WFEnviaResposta",
+    "body": "WFEnviaResposta(${1:Alfa Resposta});",
+    "description": "Envia a resposta para o fluxo que está executando o sistema. Deve-se passar por "
+  },
+  "WFRetornaIdFluxo": {
+    "prefix": "WFRetornaIdFluxo",
+    "body": "WFRetornaIdFluxo(${1:Alfa end IdFluxo});",
+    "description": "Essa função retorna o ID (identificador único) do fluxo que executou um serviço "
+  },
+  "WFRetornaNomeFluxo": {
+    "prefix": "WFRetornaNomeFluxo",
+    "body": "WFRetornaNomeFluxo(${1:Alfa end IdFluxo});",
+    "description": "Essa função retorna o nome do fluxo que executou um serviço a partir do Workflow"
+  },
+  "WFRetornaNomeUsuario": {
+    "prefix": "WFRetornaNomeUsuario",
+    "body": "WFRetornaNomeUsuario(${1:Alfa end NomeUsuario});",
+    "description": "Essa função retorna o nome do usuário que executou um serviço a partir do Workfl"
+  },
+  "WRemoteAddr": {
+    "prefix": "WRemoteAddr",
+    "body": "WRemoteAddr(${1:Alfa End vIp});",
+    "description": "Retorna o endereço IP da estação que está acessando o sistema. Utilizada apenas "
+  },
+  "WSQLSenior2paraSQLNativo": {
+    "prefix": "WSQLSenior2paraSQLNativo",
+    "body": "WSQLSenior2paraSQLNativo(${1:Alfa SqlSenior2}, ${2:Alfa end SqlNativo});",
+    "description": "Retorna a Sintaxe de um comando SQL Senior2 para o SQL Nativo , correspondente a"
+  },
+  "WSQLSeniorparaSQLNativo": {
+    "prefix": "WSQLSeniorparaSQLNativo",
+    "body": "WSQLSeniorparaSQLNativo(${1:Alfa SqlSenior}, ${2:Alfa end SqlNativo});",
+    "description": "Retorna a Sintaxe de um comando SQL Senior para o SQL Nativo , correspondente ao"
+  }
 }
