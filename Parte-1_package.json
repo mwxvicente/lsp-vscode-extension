@@ -1,0 +1,45 @@
+{
+  "name": "lsp-language-support",
+  "displayName": "LSP - Linguagem Senior de Programação",
+  "description": "Suporte completo para LSP com IntelliSense, Syntax Highlighting e Diagnostics",
+  "version": "1.0.0",
+  "publisher": "senior",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": ["Programming Languages", "Linters"],
+  "main": "./client/out/extension",
+  "activationEvents": ["onLanguage:lsp"],
+  "contributes": {
+    "languages": [{
+      "id": "lsp",
+      "aliases": ["LSP", "Linguagem Senior"],
+      "extensions": [".lsp", ".senior"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "lsp",
+      "scopeName": "source.lsp",
+      "path": "./syntaxes/lsp.tmLanguage.json"
+    }],
+    "snippets": [{
+      "language": "lsp",
+      "path": "./snippets/lsp.json"
+    }],
+    "commands": [
+      {"command": "lsp.createNewFile", "title": "LSP: Create New File"},
+      {"command": "lsp.searchFunction", "title": "LSP: Search Function"}
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -b",
+    "watch": "tsc -b -w",
+    "postinstall": "cd client && npm install && cd ../server && npm install && cd .."
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "typescript": "^4.7.0"
+  }
+}

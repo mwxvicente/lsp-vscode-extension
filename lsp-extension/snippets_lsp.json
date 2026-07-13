@@ -1,0 +1,10 @@
+{
+  "Alfa": {"prefix": "def-alfa", "body": "Definir Alfa ${1:variavel};", "description": "Declare uma variável Alfa"},
+  "Numero": {"prefix": "def-num", "body": "Definir Numero ${1:variavel};", "description": "Declare uma variável Numero"},
+  "If-Else": {"prefix": "if-else", "body": "Se (${1:condicao})\\nInicio\\n\\t${2:codigo}\\nFim;\\nSenao\\nInicio\\n\\t${3:outro}\\nFim;", "description": "Estrutura Se/Senao"},
+  "If": {"prefix": "if", "body": "Se (${1:condicao})\\nInicio\\n\\t${2:codigo}\\nFim;", "description": "Estrutura Se"},
+  "While": {"prefix": "while", "body": "Enquanto (${1:condicao})\\nInicio\\n\\t${2:codigo}\\nFim;", "description": "Loop Enquanto"},
+  "For": {"prefix": "for", "body": "Para (${1:i = 0}; ${2:i < n}; ${3:i++})\\nInicio\\n\\t${4:codigo}\\nFim;", "description": "Loop Para"},
+  "Function": {"prefix": "funcao", "body": "Publico Funcao ${1:Nome}(${2:parametros})\\nInicio\\n\\t${3:codigo}\\nFim;", "description": "Defina uma função"},
+  "AD-Busca": {"prefix": "ad-busca", "body": "Definir Alfa ${1:xEnt};\\nADBuscaEntidade(\\\"${2:filtro}\\\", $1);", "description": "Buscar entidade AD"}
+}

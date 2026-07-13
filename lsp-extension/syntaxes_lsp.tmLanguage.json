@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "LSP",
+  "scopeName": "source.lsp",
+  "fileTypes": ["lsp", "senior"],
+  "patterns": [
+    {"include": "#comments"},
+    {"include": "#strings"},
+    {"include": "#numbers"},
+    {"include": "#keywords"},
+    {"include": "#types"},
+    {"include": "#functions"}
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {"name": "comment.block.lsp", "begin": "/\\*", "end": "\\*/"},
+        {"name": "comment.line.lsp", "match": "//.*$"}
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {"name": "string.quoted.double.lsp", "begin": "\"", "end": "\""}
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {"name": "constant.numeric.lsp", "match": "\\b\\d+\\.?\\d*\\b"}
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {"name": "keyword.control.lsp", "match": "\\b(Se|Senao|Enquanto|Para|Inicio|Fim|Retorna|Verdadeiro|Falso)\\b"},
+        {"name": "keyword.declaration.lsp", "match": "\\b(Definir|Funcao|Publico|Privado)\\b"}
+      ]
+    },
+    "types": {
+      "patterns": [
+        {"name": "storage.type.lsp", "match": "\\b(Alfa|Numero|Logico|Data|Objeto)\\b"}
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {"name": "entity.name.function.lsp", "match": "\\b[A-Z][a-zA-Z0-9]*(?=\\()"},
+        {"name": "support.function.ad.lsp", "match": "\\b(AD[A-Z][a-zA-Z0-9]*)\\b"}
+      ]
+    }
+  }
+}
