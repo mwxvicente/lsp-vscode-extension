@@ -10,7 +10,7 @@
   },
   "categories": ["Programming Languages", "Linters"],
   "main": "./client/out/extension",
-  "activationEvents": ["onLanguage:lsp"],
+  "activationEvents": ["onLanguage:lsp", "onStartupFinished"],
   "contributes": {
     "languages": [{
       "id": "lsp",

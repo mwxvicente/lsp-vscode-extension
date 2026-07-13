@@ -9,7 +9,7 @@ import {
 
 let client: LanguageClient;
 
-export function activate(context: ExtensionContext) {
+export async function activate(context: ExtensionContext) {
   const serverModule = context.asAbsolutePath(
     path.join("server", "out", "server.js")
   );
@@ -35,8 +35,16 @@ export function activate(context: ExtensionContext) {
     clientOptions
   );
 
-  client.start();
-  window.showInformationMessage("LSP Language Server iniciado!");
+  try {
+    await client.start();
+    window.showInformationMessage("LSP Language Server iniciado!");
+  } catch (err) {
+    window.showErrorMessage(
+      `Falha ao iniciar o LSP Language Server: ${
+        err instanceof Error ? err.message : String(err)
+      }`
+    );
+  }
 }
 
 export function deactivate(): Thenable<void> | undefined {
