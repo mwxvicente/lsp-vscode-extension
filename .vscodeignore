@@ -2,6 +2,7 @@
 **/*.ts
 **/tsconfig.json
 **/*.map
+**/*.tsbuildinfo
 node_modules/**
 client/node_modules/**
 server/node_modules/**

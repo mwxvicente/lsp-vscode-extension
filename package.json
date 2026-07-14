@@ -8,38 +8,63 @@
   "engines": {
     "vscode": "^1.70.0"
   },
-  "categories": ["Programming Languages", "Linters"],
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
   "main": "./client/out/extension",
-  "activationEvents": ["onLanguage:lsp", "onStartupFinished"],
+  "activationEvents": [
+    "onLanguage:lsp",
+    "onStartupFinished"
+  ],
   "contributes": {
-    "languages": [{
-      "id": "lsp",
-      "aliases": ["LSP", "Linguagem Senior"],
-      "extensions": [".lsp", ".senior"],
-      "configuration": "./language-configuration.json"
-    }],
-    "grammars": [{
-      "language": "lsp",
-      "scopeName": "source.lsp",
-      "path": "./syntaxes/lsp.tmLanguage.json"
-    }],
-    "snippets": [{
-      "language": "lsp",
-      "path": "./snippets/lsp.json"
-    }],
+    "languages": [
+      {
+        "id": "lsp",
+        "aliases": [
+          "LSP",
+          "Linguagem Senior"
+        ],
+        "extensions": [
+          ".lsp",
+          ".senior"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "lsp",
+        "scopeName": "source.lsp",
+        "path": "./syntaxes/lsp.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "lsp",
+        "path": "./snippets/lsp.json"
+      }
+    ],
     "commands": [
-      {"command": "lsp.createNewFile", "title": "LSP: Create New File"},
-      {"command": "lsp.searchFunction", "title": "LSP: Search Function"}
+      {
+        "command": "lsp.createNewFile",
+        "title": "LSP: Create New File"
+      },
+      {
+        "command": "lsp.searchFunction",
+        "title": "LSP: Search Function"
+      }
     ]
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
-    "compile": "tsc -b",
+    "compile": "tsc -b && node esbuild.config.js",
     "watch": "tsc -b -w",
     "postinstall": "cd client && npm install && cd ../server && npm install && cd .."
   },
   "devDependencies": {
     "@types/node": "^18.0.0",
+    "esbuild": "^0.28.1",
     "typescript": "^4.7.0"
   }
 }

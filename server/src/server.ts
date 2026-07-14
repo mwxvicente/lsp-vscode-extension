@@ -174,16 +174,30 @@ connection.onCompletionResolve((item: CompletionItem): CompletionItem => {
 });
 
 // ─── Hover ─────────────────────────────────────────────────────────
-function getWordAt(doc: TextDocument, pos: { line: number; character: number }): string | null {
-  const text = doc.getText();
-  const offset = doc.offsetAt(pos);
+// Detecta a palavra sob o cursor usando a linha (robusto nas bordas).
+function getWordAt(
+  doc: TextDocument,
+  pos: { line: number; character: number }
+): string | null {
+  const line = doc.getText({
+    start: { line: pos.line, character: 0 },
+    end: { line: pos.line, character: Number.MAX_SAFE_INTEGER },
+  });
   const isWord = (c: string) => /[A-Za-z0-9_]/.test(c);
-  let start = offset;
-  let end = offset;
-  while (start > 0 && isWord(text[start - 1])) start--;
-  while (end < text.length && isWord(text[end])) end++;
-  if (start === end) return null;
-  return text.slice(start, end);
+
+  let start = pos.character;
+  let end = pos.character;
+
+  // Se o cursor está logo após o fim da palavra, recua um caractere.
+  if (start > 0 && (start >= line.length || !isWord(line[start]))) {
+    if (isWord(line[start - 1])) start--;
+  }
+
+  while (start > 0 && isWord(line[start - 1])) start--;
+  while (end < line.length && isWord(line[end])) end++;
+
+  if (start >= end) return null;
+  return line.slice(start, end);
 }
 
 connection.onHover((params: TextDocumentPositionParams): Hover | null => {
@@ -191,7 +205,10 @@ connection.onHover((params: TextDocumentPositionParams): Hover | null => {
   if (!doc) return null;
   const word = getWordAt(doc, params.position);
   if (!word) return null;
-  const fn = FUNCTION_MAP.get(word.toLowerCase());
+
+  // match exato (case-insensitive)
+  let fn = FUNCTION_MAP.get(word.toLowerCase());
+
   if (!fn) return null;
   return {
     contents: { kind: MarkupKind.Markdown, value: buildDoc(fn) },
